@@ -217,3 +217,14 @@ Reports retain all five raw seeds and separately summarize the four new
 replications (seed 0 was exploratory). Dispersion is sample SD across computational
 runs on one fixed split. Paired comparisons use the same seed and mask seed;
 no default p-values or biological replication claim is made.
+
+## Completed revision results
+
+The [frozen-protocol result bundle](results/frozen_20261203/README.md) contains all
+25 selected-checkpoint official-test evaluations, raw predictions, validation
+histories, diagnostic measurements, figures and content hashes. Seed 0 is
+identified as exploratory; four new seeds repeat the fixed protocol. The
+separate [exploratory pilot appendix](results/exploratory-pilots/README.md) retains
+all 14 small-data runs that preceded protocol selection. Neither the additional
+depth nor parameter-count matching is described as guaranteeing an accuracy
+improvement; the recorded differences and negative outcomes are retained.
