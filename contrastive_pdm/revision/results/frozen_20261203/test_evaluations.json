@@ -1,0 +1,3827 @@
+[
+  {
+    "name": "deep_all_seed0",
+    "condition": "deep_all",
+    "seed": 0,
+    "mask_seed": 1000,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "720bfa6c1fb7e8b9f76fbeebe6d3731274900239247fe109d7686cac9663a2ff",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        1000000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1000000,
+        10000
+      ],
+      "active_connections": 5092000,
+      "trainable_connections": 5092000,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4796,
+    "test": {
+      "correct": 4902,
+      "n": 10000,
+      "accuracy": 0.4902
+    },
+    "test_predictions_sha256": "1c40fe097dadc17279a16550a73faedb5976fd325b1b82c3e7d1bc07e3b2aa33",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        0.00011286143853794783,
+        0.0002681640617083758,
+        0.002476812805980444
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        7.587346044601873e-05,
+        0.00018347983132116497,
+        0.0017386648105457425
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        4.138123586017173e-06,
+        7.122153419913957e-06,
+        4.2954819946317e-05
+      ],
+      "free_activity_rms_by_layer": [
+        0.5194708108901978,
+        0.22131438553333282,
+        0.1957794725894928
+      ],
+      "numerical_floor_by_layer": [
+        4.138123586017173e-06,
+        7.122153419913957e-06,
+        4.2954819946317e-05
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        27.273578517400875,
+        37.652104061472954,
+        57.66088204014946
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.0002180480951210484,
+        0.002446479396894574
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.482,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.0919227406702703e-06,
+          1.9973251710325712e-06,
+          1.2340607099758927e-05
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.482,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          2.349149852420851e-08,
+          2.8727670908779146e-08,
+          5.4881091671177273e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.482,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          2.0776303344405278e-08,
+          2.6069518099802735e-08,
+          1.8841829430016332e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_output_only_seed0",
+    "condition": "deep_output_only",
+    "seed": 0,
+    "mask_seed": 1000,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "e43ec804ebcb7a1edaf67f2d054772c7100ffe96cdb5b56486388b82530caa61",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "output_only",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        1000000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1000000,
+        10000
+      ],
+      "active_connections": 5092000,
+      "trainable_connections": 10000,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.3686,
+    "test": {
+      "correct": 3791,
+      "n": 10000,
+      "accuracy": 0.3791
+    },
+    "test_predictions_sha256": "c93cc0e7e0d4ba3f209ca1621e2785586df9d27ec5274231f549f674ce94b267",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        3.7263405829435214e-05,
+        0.00010723913146648556,
+        0.0021751096937805414
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        2.431226494081784e-05,
+        7.030528649920598e-05,
+        0.0014158401172608137
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        6.9175212225047744e-09,
+        7.531922641135225e-09,
+        2.935903431477982e-08
+      ],
+      "free_activity_rms_by_layer": [
+        0.18285396695137024,
+        0.06461363285779953,
+        0.12498516589403152
+      ],
+      "numerical_floor_by_layer": [
+        1.1920928955078125e-07,
+        1.1920928955078125e-07,
+        1.1920928955078125e-07
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        312.5881042480469,
+        899.5870361328125,
+        18246.142578125
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00010422179911984131,
+        0.002121300669386983
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.371,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          6.3716703024851995e-09,
+          7.162475501587551e-09,
+          1.5291798050043326e-08
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.371,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          5.364384492168028e-09,
+          6.4190479598380534e-09,
+          8.543219465195762e-09
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.371,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          5.470839337107236e-09,
+          6.515500139414598e-09,
+          9.222945074327527e-09
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "shallow_all_seed0",
+    "condition": "shallow_all",
+    "seed": 0,
+    "mask_seed": 1000,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "d832ee10b0495731a639da01e0594b917237b5881ac923969a18f2f4df4f4ee2",
+    "config": {
+      "hidden_sizes": [
+        1000
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        10000
+      ],
+      "active_connections": 3092000,
+      "trainable_connections": 3092000,
+      "dense_connections": 3092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4888,
+    "test": {
+      "correct": 4977,
+      "n": 10000,
+      "accuracy": 0.4977
+    },
+    "test_predictions_sha256": "5d2f07a7a5abe26232c5b619396161deb3dac53774b3e9761ceca0116a3c5693",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        0.00027413867064751685,
+        0.0023005055263638496
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        0.0001657441316638142,
+        0.00150314811617136
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        1.8474014495950541e-06,
+        1.2054817489115521e-05
+      ],
+      "free_activity_rms_by_layer": [
+        0.3820034861564636,
+        0.1911444216966629
+      ],
+      "numerical_floor_by_layer": [
+        1.8474014495950541e-06,
+        1.2054817489115521e-05
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        148.39149915553404,
+        190.83702664441094
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient."
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.478,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          5.492987611432909e-07,
+          3.7530269310082076e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.478,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.5956503673919542e-08,
+          1.7701133003811265e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.478,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.5970053723890487e-08,
+          1.8151116165654457e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_sparse_matched_parameters_seed0",
+    "condition": "deep_sparse_matched_parameters",
+    "seed": 0,
+    "mask_seed": 1000,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "7f6f645e6fcdd783c94579e78e372149126911ff4059e2dabf99f7f6e2b72ba6",
+    "config": {
+      "hidden_sizes": [
+        1612,
+        1612
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1612,
+      1612,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        2475087,
+        1298273,
+        7932
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1298900,
+        8040
+      ],
+      "active_connections": 5088232,
+      "trainable_connections": 5088232,
+      "dense_connections": 10181392
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4406,
+    "test": {
+      "correct": 4605,
+      "n": 10000,
+      "accuracy": 0.4605
+    },
+    "test_predictions_sha256": "699f7d89bf0c2d83963a13cc19a11d5083d3086b301185b018b8981b8e780669",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        4.4472184526966885e-05,
+        0.00014084372378420085,
+        0.0025538611225783825
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        2.834044789779e-05,
+        9.028279600897804e-05,
+        0.0016868285601958632
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        3.838374311726511e-07,
+        8.046282005125249e-07,
+        8.09076209407067e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.21720640361309052,
+        0.09503787010908127,
+        0.16183429956436157
+      ],
+      "numerical_floor_by_layer": [
+        3.838374311726511e-07,
+        8.046282005125249e-07,
+        8.09076209407067e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        115.86203146238537,
+        175.04199292851962,
+        315.65149152636496
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00012173531285952777,
+        0.002495784545317292
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.427,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.1777607511476162e-07,
+          2.5830061645137903e-07,
+          2.6447116852068575e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.427,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          7.563456527748258e-09,
+          8.292904141171675e-09,
+          1.186373488337722e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.427,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          7.3238575204470635e-09,
+          8.1063529222547e-09,
+          9.65018021048536e-09
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_sparse_fixed_width_seed0",
+    "condition": "deep_sparse_fixed_width",
+    "seed": 0,
+    "mask_seed": 1000,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "40f36efa635e1a208d618db3584a399c4634352deb59bf32c124ee8af539eaa7",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        1534362,
+        500701,
+        5048
+      ],
+      "active_feedback_by_layer": [
+        0,
+        500022,
+        5024
+      ],
+      "active_connections": 2545157,
+      "trainable_connections": 2545157,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4394,
+    "test": {
+      "correct": 4638,
+      "n": 10000,
+      "accuracy": 0.4638
+    },
+    "test_predictions_sha256": "28aa0d36d66b6a9fc7535cf235f6bb6e0cc0f62bbb179bf2e753215471df10e6",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        5.7139204727718607e-05,
+        0.00017915766511578113,
+        0.002526740310713649
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        3.6131790693616495e-05,
+        0.00011614364484557882,
+        0.0016933924052864313
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        5.178604851607815e-07,
+        1.06200889149477e-06,
+        8.063243512879126e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.2606017291545868,
+        0.11467944830656052,
+        0.1579686999320984
+      ],
+      "numerical_floor_by_layer": [
+        5.178604851607815e-07,
+        1.06200889149477e-06,
+        8.063243512879126e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        110.33706251979902,
+        168.6969539997146,
+        313.36524894451946
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00015289529983419925,
+        0.0024418868124485016
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.43,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.6017880000163132e-07,
+          3.446214691393834e-07,
+          2.659287474671146e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.43,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          8.947330876196702e-09,
+          9.254534916181001e-09,
+          1.1558112689158406e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.43,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          8.97973961855314e-09,
+          9.217760776891737e-09,
+          1.1375450803541298e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "shallow_all_seed1",
+    "condition": "shallow_all",
+    "seed": 1,
+    "mask_seed": 1001,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "151e64be1eb29317f031dd1610c824bd1f52ddc77bf25c02cde3886407d65010",
+    "config": {
+      "hidden_sizes": [
+        1000
+      ],
+      "seed": 1,
+      "mask_seed": 1001,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        10000
+      ],
+      "active_connections": 3092000,
+      "trainable_connections": 3092000,
+      "dense_connections": 3092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4598,
+    "test": {
+      "correct": 4712,
+      "n": 10000,
+      "accuracy": 0.4712
+    },
+    "test_predictions_sha256": "883923abadd574a38db493a437fd655a60c1cdf8e2db31d095bd84dc51a45ad0",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        0.0002729237312451005,
+        0.0024254261516034603
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        0.0001645343581913039,
+        0.0015959588345140219
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        1.3201012052377337e-06,
+        8.635030098957941e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.3679071366786957,
+        0.2082989513874054
+      ],
+      "numerical_floor_by_layer": [
+        1.3201012052377337e-06,
+        8.635030098957941e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        206.7445512224575,
+        280.8821884588632
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient."
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.442,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          4.147363483752997e-07,
+          2.8102606393076712e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.442,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.5748193860076753e-08,
+          1.932950155492108e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.442,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.5728259583625004e-08,
+          1.944403571485509e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_sparse_fixed_width_seed1",
+    "condition": "deep_sparse_fixed_width",
+    "seed": 1,
+    "mask_seed": 1001,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "2309e484ec660fabe4187da9d16d0d42d00baee0f93f5634296ba2af634f3fc5",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 1,
+      "mask_seed": 1001,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        1534974,
+        499715,
+        4967
+      ],
+      "active_feedback_by_layer": [
+        0,
+        500818,
+        4951
+      ],
+      "active_connections": 2545425,
+      "trainable_connections": 2545425,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4424,
+    "test": {
+      "correct": 4616,
+      "n": 10000,
+      "accuracy": 0.4616
+    },
+    "test_predictions_sha256": "8c91edc535d17268d2727f1731e8ca5fd83f2aff8b70ab63156936f4d82d525d",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        5.9640129620675e-05,
+        0.0001846555678639561,
+        0.0025796042755246162
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        3.8314661651384085e-05,
+        0.00011962451389990747,
+        0.0016968033742159605
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        4.3081618628093565e-07,
+        8.869569114722253e-07,
+        7.580459168821108e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.2653239965438843,
+        0.12115649878978729,
+        0.16826893389225006
+      ],
+      "numerical_floor_by_layer": [
+        4.3081618628093565e-07,
+        8.869569114722253e-07,
+        7.580459168821108e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        138.43521093189293,
+        208.19000954336497,
+        340.2965728164181
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.0001573787012603134,
+        0.002481915755197406
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.438,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.3304520507517736e-07,
+          2.855114473732101e-07,
+          2.4855492029018933e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.438,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          9.264376821249698e-09,
+          9.736088379952434e-09,
+          1.2151936346072034e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.438,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          9.60198853761085e-09,
+          9.888676544278496e-09,
+          1.26332162508902e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_output_only_seed1",
+    "condition": "deep_output_only",
+    "seed": 1,
+    "mask_seed": 1001,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "d9746f63f5dbb03d2bae326ae7ffd4525ed33324b6f90f294d09397ac91016b9",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 1,
+      "mask_seed": 1001,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "output_only",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        1000000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1000000,
+        10000
+      ],
+      "active_connections": 5092000,
+      "trainable_connections": 10000,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.3702,
+    "test": {
+      "correct": 3771,
+      "n": 10000,
+      "accuracy": 0.3771
+    },
+    "test_predictions_sha256": "c05495a563f67e6445f18c1143209f8262f5f54825050b1f27321607d0167172",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        3.672249658848159e-05,
+        0.00010461408965056762,
+        0.002057335339486599
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        2.3051075913826935e-05,
+        6.711611058562994e-05,
+        0.0013117853086441755
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        7.447896521739494e-09,
+        8.056331601835609e-09,
+        3.3787543429752986e-08
+      ],
+      "free_activity_rms_by_layer": [
+        0.1847786158323288,
+        0.06681296974420547,
+        0.1307147890329361
+      ],
+      "numerical_floor_by_layer": [
+        1.1920928955078125e-07,
+        1.1920928955078125e-07,
+        1.1920928955078125e-07
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        308.0506286621094,
+        877.5665893554688,
+        17258.1796875
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.0001037630790960975,
+        0.0020564370788633823
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.374,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          6.670825669630176e-09,
+          7.469517449010254e-09,
+          1.84055277685502e-08
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.374,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          5.423287152694911e-09,
+          6.7013341542576654e-09,
+          9.313435356261834e-09
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.374,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          5.809500880360474e-09,
+          6.82278500363509e-09,
+          8.815820962126963e-09
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "shallow_all_seed2",
+    "condition": "shallow_all",
+    "seed": 2,
+    "mask_seed": 1002,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "642507db97fa22d1c893ad14a464164e8d8442a002715b7a876da2f85c9e794c",
+    "config": {
+      "hidden_sizes": [
+        1000
+      ],
+      "seed": 2,
+      "mask_seed": 1002,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        10000
+      ],
+      "active_connections": 3092000,
+      "trainable_connections": 3092000,
+      "dense_connections": 3092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4896,
+    "test": {
+      "correct": 4976,
+      "n": 10000,
+      "accuracy": 0.4976
+    },
+    "test_predictions_sha256": "33b9a74feecf54aa345c38a73cecdfc23274cc4c1a3c3704e552c1e203e591fa",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        0.0002670799440238625,
+        0.0023289755918085575
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        0.00016229630273301154,
+        0.0015069401124492288
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        1.4828684697931749e-06,
+        9.965589924831875e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.39587169885635376,
+        0.21400272846221924
+      ],
+      "numerical_floor_by_layer": [
+        1.4828684697931749e-06,
+        9.965589924831875e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        180.11033983419568,
+        233.7017285856109
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient."
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.486,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          4.5580867436001427e-07,
+          3.1716849662188906e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.486,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.6815357994914848e-08,
+          2.3302369811517565e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.486,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.6826621873633485e-08,
+          2.090166972834595e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_all_seed1",
+    "condition": "deep_all",
+    "seed": 1,
+    "mask_seed": 1001,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "cbeca0e3ba1f799800d9af03fea0c8f7c3699d6435470a36eb98b068e1b65e2e",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 1,
+      "mask_seed": 1001,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        1000000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1000000,
+        10000
+      ],
+      "active_connections": 5092000,
+      "trainable_connections": 5092000,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 14,
+    "selected_validation_accuracy": 0.4738,
+    "test": {
+      "correct": 4883,
+      "n": 10000,
+      "accuracy": 0.4883
+    },
+    "test_predictions_sha256": "a6c9b9e7e95d8bf801744812e1beb3b25bd0fb3b1329c7d3fc9312f470246834",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        0.0001291197695536539,
+        0.000285758898826316,
+        0.0025381501764059067
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        7.99899862613529e-05,
+        0.00018376801745034754,
+        0.0017068102024495602
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        4.22086213802686e-06,
+        6.7948726609756704e-06,
+        4.054351302329451e-05
+      ],
+      "free_activity_rms_by_layer": [
+        0.5711297392845154,
+        0.2305431216955185,
+        0.20245902240276337
+      ],
+      "numerical_floor_by_layer": [
+        4.22086213802686e-06,
+        6.7948726609756704e-06,
+        4.054351302329451e-05
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        30.590852136671288,
+        42.05507786297265,
+        62.60311421330455
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.0002201931201852858,
+        0.0024127888027578592
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.466,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.1185812809344498e-06,
+          1.9112446807412198e-06,
+          1.1578280464163981e-05
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.466,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          2.5798117420094968e-08,
+          3.0339858625438865e-08,
+          5.578134576467164e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.466,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          2.3234992596599113e-08,
+          2.7787059764250444e-08,
+          1.7246520656044595e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_output_only_seed2",
+    "condition": "deep_output_only",
+    "seed": 2,
+    "mask_seed": 1002,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "46aeb6412a7533516d7e3a54fa3b8d534209ae0f69373978c1ea34dda39be680",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 2,
+      "mask_seed": 1002,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "output_only",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        1000000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1000000,
+        10000
+      ],
+      "active_connections": 5092000,
+      "trainable_connections": 10000,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.3644,
+    "test": {
+      "correct": 3818,
+      "n": 10000,
+      "accuracy": 0.3818
+    },
+    "test_predictions_sha256": "c5b96f4dfd719453a6e2dfefb30db52796f17d9c7c248b86128503d15e7e8194",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        3.5959641536464915e-05,
+        0.00010251857747789472,
+        0.0020514570642262697
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        2.3501741452491842e-05,
+        6.65695988573134e-05,
+        0.001318188151344657
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        6.725928258788372e-09,
+        7.1251808897443425e-09,
+        1.7074103908498728e-08
+      ],
+      "free_activity_rms_by_layer": [
+        0.18425190448760986,
+        0.06655235588550568,
+        0.13691170513629913
+      ],
+      "numerical_floor_by_layer": [
+        1.1920928955078125e-07,
+        1.1920928955078125e-07,
+        1.1920928955078125e-07
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        301.6513366699219,
+        859.9881591796875,
+        17208.869140625
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00010170220775762573,
+        0.002052145078778267
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.369,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          6.455181722486714e-09,
+          7.0505454807801016e-09,
+          1.1521644083245519e-08
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.369,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          5.871284347591654e-09,
+          6.81600287322226e-09,
+          9.189094818395915e-09
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.369,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          5.485147891448605e-09,
+          6.625441528740339e-09,
+          1.033830088204013e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_sparse_matched_parameters_seed1",
+    "condition": "deep_sparse_matched_parameters",
+    "seed": 1,
+    "mask_seed": 1001,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "7d75f4958fc661fc43d89c0e7c45e953f585b5cd620df9ad2f694267181ec2a3",
+    "config": {
+      "hidden_sizes": [
+        1612,
+        1612
+      ],
+      "seed": 1,
+      "mask_seed": 1001,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1612,
+      1612,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        2475299,
+        1299301,
+        8022
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1299353,
+        8054
+      ],
+      "active_connections": 5090029,
+      "trainable_connections": 5090029,
+      "dense_connections": 10181392
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4414,
+    "test": {
+      "correct": 4631,
+      "n": 10000,
+      "accuracy": 0.4631
+    },
+    "test_predictions_sha256": "0c076efa083cf2e7c10d4be24b870c622bfedd25b608894b6ad96a59eb0596f2",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        4.341056410339661e-05,
+        0.0001364916388411075,
+        0.0025307717733085155
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        2.8139373171143234e-05,
+        8.959698607213795e-05,
+        0.0016811034874990582
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        3.453780834661302e-07,
+        7.356277365033748e-07,
+        7.735240615147632e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.21812595427036285,
+        0.09371398389339447,
+        0.16022735834121704
+      ],
+      "numerical_floor_by_layer": [
+        3.453780834661302e-07,
+        7.356277365033748e-07,
+        7.735240615147632e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        125.68997913167732,
+        185.54444329395037,
+        327.17427927873376
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00011821887164842337,
+        0.0024694933090358973
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.426,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.0381710779938658e-07,
+          2.3092133005775395e-07,
+          2.480927605574834e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.426,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          7.358365028409253e-09,
+          8.301558551693233e-09,
+          1.2059000020769872e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.426,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          7.1457213479675374e-09,
+          8.199998013935783e-09,
+          1.1275267830512803e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_all_seed2",
+    "condition": "deep_all",
+    "seed": 2,
+    "mask_seed": 1002,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "92861b2417ac6fafa380824d273040939fa7e91993f9f7f23546eb50d6c4c1a9",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 2,
+      "mask_seed": 1002,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        1000000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1000000,
+        10000
+      ],
+      "active_connections": 5092000,
+      "trainable_connections": 5092000,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4852,
+    "test": {
+      "correct": 4893,
+      "n": 10000,
+      "accuracy": 0.4893
+    },
+    "test_predictions_sha256": "10709c158a19e28194b8dfdbc896a2c360229d58df8ef34dee09b49eb1eaad17",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        0.0001134918857133016,
+        0.000271678960416466,
+        0.0025494792498648167
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        7.451211422448978e-05,
+        0.00018322595860809088,
+        0.0017863732064142823
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        5.0857593123510014e-06,
+        9.24404139368562e-06,
+        5.755835081799887e-05
+      ],
+      "free_activity_rms_by_layer": [
+        0.5360189080238342,
+        0.22187574207782745,
+        0.19785547256469727
+      ],
+      "numerical_floor_by_layer": [
+        5.0857593123510014e-06,
+        9.24404139368562e-06,
+        5.755835081799887e-05
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        22.315622651996392,
+        29.389630449085104,
+        44.29382033419168
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00021086135529913008,
+        0.0024253518786281347
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.476,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.3238012570582214e-06,
+          2.5509514216537355e-06,
+          1.62963624461554e-05
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.476,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          2.64320938470064e-08,
+          3.183372498938297e-08,
+          8.384368044289658e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.476,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          2.23438210156246e-08,
+          2.7434778004931104e-08,
+          1.7393182005775998e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_sparse_fixed_width_seed2",
+    "condition": "deep_sparse_fixed_width",
+    "seed": 2,
+    "mask_seed": 1002,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "01ccba352acf8a5deb27571fe968f50dc535d79b27ec735a6e67c2feb0ce7633",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 2,
+      "mask_seed": 1002,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        1536222,
+        499151,
+        5052
+      ],
+      "active_feedback_by_layer": [
+        0,
+        500036,
+        4968
+      ],
+      "active_connections": 2545429,
+      "trainable_connections": 2545429,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4444,
+    "test": {
+      "correct": 4587,
+      "n": 10000,
+      "accuracy": 0.4587
+    },
+    "test_predictions_sha256": "f3f4f67f0cf8e67f0b8597bdce767b005b39f058d257fed8df9658c6ab552e7d",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        5.535144009627402e-05,
+        0.00017069386376533657,
+        0.0023911490570753813
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        3.6272842407925054e-05,
+        0.00011533823271747679,
+        0.001628260943107307
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        4.6030027078813873e-07,
+        9.45496083204489e-07,
+        7.349298357439693e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.27141785621643066,
+        0.12101659923791885,
+        0.16236816346645355
+      ],
+      "numerical_floor_by_layer": [
+        4.6030027078813873e-07,
+        9.45496083204489e-07,
+        7.349298357439693e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        120.25072242842649,
+        180.53365508064132,
+        325.35746145818416
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00014675725833512843,
+        0.002337081590667367
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.423,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.4077026833092532e-07,
+          3.0326282285386696e-07,
+          2.3948562102305004e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.423,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          9.623875030229101e-09,
+          9.976872661354719e-09,
+          1.1956831080794927e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.423,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          9.353593455330156e-09,
+          9.81962600121733e-09,
+          1.129879567685066e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "shallow_all_seed3",
+    "condition": "shallow_all",
+    "seed": 3,
+    "mask_seed": 1003,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "4696b57cf0105132decc3da54eedebfaf8ee6ac8499077fd4bbfe13dc81c939c",
+    "config": {
+      "hidden_sizes": [
+        1000
+      ],
+      "seed": 3,
+      "mask_seed": 1003,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        10000
+      ],
+      "active_connections": 3092000,
+      "trainable_connections": 3092000,
+      "dense_connections": 3092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4878,
+    "test": {
+      "correct": 4915,
+      "n": 10000,
+      "accuracy": 0.4915
+    },
+    "test_predictions_sha256": "de775de74dd0ec6e0ad7830c51a6911994dd7f94fb39c381883e68af5a548ca7",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        0.0002551853540353477,
+        0.002256425330415368
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        0.0001604864519322291,
+        0.0015458388952538371
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        1.6087385574792279e-06,
+        9.560386388329789e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.3740813136100769,
+        0.19531524181365967
+      ],
+      "numerical_floor_by_layer": [
+        1.6087385574792279e-06,
+        9.560386388329789e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        158.62450293676304,
+        236.01821503467167
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient."
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.476,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          4.938792699249461e-07,
+          3.05537173517223e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.476,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.5965468946887995e-08,
+          2.012815869534279e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.476,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.584529307763205e-08,
+          2.1009073591926608e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_sparse_matched_parameters_seed2",
+    "condition": "deep_sparse_matched_parameters",
+    "seed": 2,
+    "mask_seed": 1002,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "64a742003666df9a8c609eec055151fea90776826a647c3cd21d09f86879d615",
+    "config": {
+      "hidden_sizes": [
+        1612,
+        1612
+      ],
+      "seed": 2,
+      "mask_seed": 1002,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1612,
+      1612,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        2475227,
+        1298741,
+        8100
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1299501,
+        8078
+      ],
+      "active_connections": 5089647,
+      "trainable_connections": 5089647,
+      "dense_connections": 10181392
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4518,
+    "test": {
+      "correct": 4652,
+      "n": 10000,
+      "accuracy": 0.4652
+    },
+    "test_predictions_sha256": "d030f5c0bf766a690ec6ff1ebd9ea1e1da24e225909ee2226ccd79324d6b19b9",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        4.285865725250915e-05,
+        0.00013670101179741323,
+        0.0025152708403766155
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        2.7687163310474716e-05,
+        8.948746108217165e-05,
+        0.001696963794529438
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        4.008000473731954e-07,
+        8.94525157946191e-07,
+        9.507403774478007e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.21432706713676453,
+        0.09188063442707062,
+        0.16560806334018707
+      ],
+      "numerical_floor_by_layer": [
+        4.008000473731954e-07,
+        8.94525157946191e-07,
+        9.507403774478007e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        106.93276493703188,
+        152.81963909352262,
+        264.55916883731106
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00012159874313510954,
+        0.00252315541729331
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.445,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.2037264696118655e-07,
+          2.795136708755308e-07,
+          3.037635224245605e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.445,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          7.392480849688354e-09,
+          8.175200960636175e-09,
+          1.1627757423582352e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.445,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          7.229012499720966e-09,
+          8.00304622572412e-09,
+          1.0118069937448126e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_all_seed3",
+    "condition": "deep_all",
+    "seed": 3,
+    "mask_seed": 1003,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "371dc569e428b984552721deb2411232366f9386a68b6b9dd6260cde7038f879",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 3,
+      "mask_seed": 1003,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        1000000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1000000,
+        10000
+      ],
+      "active_connections": 5092000,
+      "trainable_connections": 5092000,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 14,
+    "selected_validation_accuracy": 0.476,
+    "test": {
+      "correct": 4923,
+      "n": 10000,
+      "accuracy": 0.4923
+    },
+    "test_predictions_sha256": "554073cb2a9df137179133744948449abb78880a72a0703810cac311567aa9b2",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        0.0001187301313620992,
+        0.00028610212029889226,
+        0.0026920794043689966
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        7.720077701378614e-05,
+        0.0001903648371808231,
+        0.001872936263680458
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        3.9897117858345155e-06,
+        7.068015747790923e-06,
+        4.2802781536011025e-05
+      ],
+      "free_activity_rms_by_layer": [
+        0.4808208644390106,
+        0.20009005069732666,
+        0.18753978610038757
+      ],
+      "numerical_floor_by_layer": [
+        3.9897117858345155e-06,
+        7.068015747790923e-06,
+        4.2802781536011025e-05
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        29.759074774185674,
+        40.478421456306485,
+        62.89496401312341
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00022206755238585174,
+        0.0025370637886226177
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.43,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.0323163905923138e-06,
+          1.922763885886525e-06,
+          1.1882893886649981e-05
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.43,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          2.263570841876117e-08,
+          2.752651617754509e-08,
+          6.746122238610042e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.43,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.927900505904745e-08,
+          2.4512218033123645e-08,
+          1.5700624800274454e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_output_only_seed3",
+    "condition": "deep_output_only",
+    "seed": 3,
+    "mask_seed": 1003,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "220c348a2d3219ce5184ceb8fe4940f97cccbd187ad858eaec92a83d1c055e97",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 3,
+      "mask_seed": 1003,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "output_only",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        1000000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1000000,
+        10000
+      ],
+      "active_connections": 5092000,
+      "trainable_connections": 10000,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.3696,
+    "test": {
+      "correct": 3827,
+      "n": 10000,
+      "accuracy": 0.3827
+    },
+    "test_predictions_sha256": "2528c15131fa6a5cbbf56944ccc992980cf848754aaa6415e7f20cc7f78962d5",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        3.8127665902720764e-05,
+        0.00010738190030679107,
+        0.0021745930425822735
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        2.4515087716281414e-05,
+        6.927176582394168e-05,
+        0.0013909508707001805
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        7.098632348601086e-09,
+        7.622560360687203e-09,
+        2.695847278744168e-08
+      ],
+      "free_activity_rms_by_layer": [
+        0.1818891018629074,
+        0.06587251275777817,
+        0.13379666209220886
+      ],
+      "numerical_floor_by_layer": [
+        1.1920928955078125e-07,
+        1.1920928955078125e-07,
+        1.1920928955078125e-07
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        319.8380432128906,
+        900.78466796875,
+        18241.80859375
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00010545069380896166,
+        0.0021352404728531837
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.383,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          6.498204641047778e-09,
+          7.2868022726879644e-09,
+          1.3838041823532876e-08
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.383,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          5.526473945138832e-09,
+          6.6386292019160464e-09,
+          9.147714585822087e-09
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.383,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          5.5890034822425605e-09,
+          6.740215496847668e-09,
+          9.015225899133839e-09
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "shallow_all_seed4",
+    "condition": "shallow_all",
+    "seed": 4,
+    "mask_seed": 1004,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "654df4a5fa719da85c9ec6797758c269b9f9c92b7ee40af079c165616489d665",
+    "config": {
+      "hidden_sizes": [
+        1000
+      ],
+      "seed": 4,
+      "mask_seed": 1004,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        10000
+      ],
+      "active_connections": 3092000,
+      "trainable_connections": 3092000,
+      "dense_connections": 3092000
+    },
+    "selected_epoch": 14,
+    "selected_validation_accuracy": 0.487,
+    "test": {
+      "correct": 4972,
+      "n": 10000,
+      "accuracy": 0.4972
+    },
+    "test_predictions_sha256": "6203462f5539dc541a5f0b6bf46201aeb6453b3a91ea101ff6555ddb54df4f64",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        0.000266750663286075,
+        0.0022612777538597584
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        0.0001573920890223235,
+        0.0014820953365415335
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        1.064159846464463e-06,
+        7.177168754424201e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.3750503957271576,
+        0.18779492378234863
+      ],
+      "numerical_floor_by_layer": [
+        1.064159846464463e-06,
+        7.177168754424201e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        250.66785236477438,
+        315.0654291730072
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient."
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.485,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          3.306772100586386e-07,
+          2.3320169475482544e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.485,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.570957941510187e-08,
+          2.0810423606576478e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.485,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.569930496714278e-08,
+          2.073693750048733e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_sparse_fixed_width_seed3",
+    "condition": "deep_sparse_fixed_width",
+    "seed": 3,
+    "mask_seed": 1003,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "f6cc3c3bed97fca7ad2ebe7bb048713c9fd2ecc6acc0d837d8707f52de41e829",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 3,
+      "mask_seed": 1003,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        1535988,
+        499366,
+        5029
+      ],
+      "active_feedback_by_layer": [
+        0,
+        500460,
+        4983
+      ],
+      "active_connections": 2545826,
+      "trainable_connections": 2545826,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 14,
+    "selected_validation_accuracy": 0.4368,
+    "test": {
+      "correct": 4572,
+      "n": 10000,
+      "accuracy": 0.4572
+    },
+    "test_predictions_sha256": "0db77cef1a89210979bf82bdb7df52e07c65c94cf90acfb58f6f509527e0e62b",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        5.770530697191134e-05,
+        0.00017852586461231112,
+        0.0025362882297486067
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        3.6453169741434976e-05,
+        0.0001152799668489024,
+        0.0016563336830586195
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        5.11970199568168e-07,
+        1.0794760783028323e-06,
+        8.27619805932045e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.2684912085533142,
+        0.11958237737417221,
+        0.15549513697624207
+      ],
+      "numerical_floor_by_layer": [
+        5.11970199568168e-07,
+        1.0794760783028323e-06,
+        8.27619805932045e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        112.71223797905442,
+        165.38195537690103,
+        306.4557193495752
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00015306864224839956,
+        0.0024534021504223347
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.428,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.5130054009659943e-07,
+          3.339776242228254e-07,
+          2.602222593850456e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.428,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          9.21351617222399e-09,
+          9.784297816395338e-09,
+          1.37511282360947e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.428,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          8.754103220098841e-09,
+          9.26324705829984e-09,
+          1.103332269991597e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_all_seed4",
+    "condition": "deep_all",
+    "seed": 4,
+    "mask_seed": 1004,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "9863dcac96e4dc7ac8c508127d7a58a8ca308937ab8d861aaff23464fc62e73b",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 4,
+      "mask_seed": 1004,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        1000000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1000000,
+        10000
+      ],
+      "active_connections": 5092000,
+      "trainable_connections": 5092000,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 14,
+    "selected_validation_accuracy": 0.4794,
+    "test": {
+      "correct": 4905,
+      "n": 10000,
+      "accuracy": 0.4905
+    },
+    "test_predictions_sha256": "011add618985d81d583eb4d58d532013bc8e8cd9bb2bef4ce1ed9631f97e4d52",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        0.00012803170830011368,
+        0.0002812951570376754,
+        0.0025752433575689793
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        7.703977462369949e-05,
+        0.00018450903007760644,
+        0.0018039133865386248
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        3.569757836885401e-06,
+        6.106098680902505e-06,
+        3.7595043977489695e-05
+      ],
+      "free_activity_rms_by_layer": [
+        0.5360449552536011,
+        0.21167771518230438,
+        0.18939362466335297
+      ],
+      "numerical_floor_by_layer": [
+        3.569757836885401e-06,
+        6.106098680902505e-06,
+        3.7595043977489695e-05
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        35.86565648156706,
+        46.067902229857,
+        68.49954369280496
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00019911264826077968,
+        0.0022295296657830477
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.469,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          9.346463798465265e-07,
+          1.6842166132846614e-06,
+          1.052879906637827e-05
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.469,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          2.463775850003458e-08,
+          2.944282151418065e-08,
+          6.67504806983743e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.469,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          2.1248659720640717e-08,
+          2.5926690128130758e-08,
+          1.7302530963547724e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_sparse_matched_parameters_seed3",
+    "condition": "deep_sparse_matched_parameters",
+    "seed": 3,
+    "mask_seed": 1003,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "90b9e9a434d93f4000d31db109838350a415c72d7b84b72c3689e4be509a31d5",
+    "config": {
+      "hidden_sizes": [
+        1612,
+        1612
+      ],
+      "seed": 3,
+      "mask_seed": 1003,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1612,
+      1612,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        2475904,
+        1301382,
+        8059
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1299702,
+        7971
+      ],
+      "active_connections": 5093018,
+      "trainable_connections": 5093018,
+      "dense_connections": 10181392
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4464,
+    "test": {
+      "correct": 4619,
+      "n": 10000,
+      "accuracy": 0.4619
+    },
+    "test_predictions_sha256": "bbe27e19299aa7ad3e53546d9f9b42d2a2ff185dc759b4ce8007847ba68716f7",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        4.342026659287512e-05,
+        0.00013811634562443942,
+        0.0025597349740564823
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        2.7492400477058254e-05,
+        8.876575157046318e-05,
+        0.0016745277680456638
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        3.1164321967480646e-07,
+        6.519089197354333e-07,
+        6.763142664567567e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.21277569234371185,
+        0.09250277280807495,
+        0.16311199963092804
+      ],
+      "numerical_floor_by_layer": [
+        3.1164321967480646e-07,
+        6.519089197354333e-07,
+        6.763142664567567e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        139.32684509607915,
+        211.86448205140636,
+        378.48306638082
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00012056439300067723,
+        0.0025095809251070023
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.442,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          9.599998662679354e-08,
+          2.0931898347953393e-07,
+          2.2154138150654035e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.442,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          7.2646475501869645e-09,
+          7.996979967117568e-09,
+          1.3154220823707874e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.442,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          7.253420086783535e-09,
+          7.877929419919383e-09,
+          1.2957293016313542e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_sparse_fixed_width_seed4",
+    "condition": "deep_sparse_fixed_width",
+    "seed": 4,
+    "mask_seed": 1004,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "f8d585c6a37017ea675dcf788e1fee8cf6a0b41acb85d2d8e54929ece092f993",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 4,
+      "mask_seed": 1004,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        1536804,
+        499302,
+        4961
+      ],
+      "active_feedback_by_layer": [
+        0,
+        500659,
+        4998
+      ],
+      "active_connections": 2546724,
+      "trainable_connections": 2546724,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4428,
+    "test": {
+      "correct": 4592,
+      "n": 10000,
+      "accuracy": 0.4592
+    },
+    "test_predictions_sha256": "f7f0861426f006c5265d35ab4f985ce986e7ba7349bd6e399f41930ec01ed5b3",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        5.6517495977459475e-05,
+        0.0001755778066581115,
+        0.002502822782844305
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        3.618772825575434e-05,
+        0.00011452128092059866,
+        0.0016730481293052435
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        4.6764614580752095e-07,
+        9.664781828178093e-07,
+        7.863332939450629e-06
+      ],
+      "free_activity_rms_by_layer": [
+        0.26129087805747986,
+        0.11739981919527054,
+        0.16669391095638275
+      ],
+      "numerical_floor_by_layer": [
+        4.6764614580752095e-07,
+        9.664781828178093e-07,
+        7.863332939450629e-06
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        120.85525879800917,
+        181.66763593794406,
+        318.29032321492474
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00015658047050237656,
+        0.0025215588975697756
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.431,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.4284313465395826e-07,
+          3.084729769398109e-07,
+          2.5532669951644493e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.431,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          9.277079549008249e-09,
+          9.738140072101942e-09,
+          1.373919467084761e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.431,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          9.037904646902462e-09,
+          9.308823933906751e-09,
+          1.0612584588898244e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_output_only_seed4",
+    "condition": "deep_output_only",
+    "seed": 4,
+    "mask_seed": 1004,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "d245cc9630f29253446a021ed8955df371ab218cdf7da8a38fc6950bdce13b09",
+    "config": {
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "seed": 4,
+      "mask_seed": 1004,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "output_only",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1000,
+      1000,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        3072000,
+        1000000,
+        10000
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1000000,
+        10000
+      ],
+      "active_connections": 5092000,
+      "trainable_connections": 10000,
+      "dense_connections": 5092000
+    },
+    "selected_epoch": 14,
+    "selected_validation_accuracy": 0.3644,
+    "test": {
+      "correct": 3817,
+      "n": 10000,
+      "accuracy": 0.3817
+    },
+    "test_predictions_sha256": "2f910f924bc23df525c1c2d8609ba959a4be6fbba41e42f7c349afd841eb3127",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        3.817400283878669e-05,
+        0.00010677651152946055,
+        0.002143868478015065
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        2.3476497517549433e-05,
+        6.732064503012225e-05,
+        0.0013651350745931268
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        7.0369479132637025e-09,
+        7.370846599741299e-09,
+        2.108175145565383e-08
+      ],
+      "free_activity_rms_by_layer": [
+        0.186688631772995,
+        0.06632943451404572,
+        0.12446638196706772
+      ],
+      "numerical_floor_by_layer": [
+        1.1920928955078125e-07,
+        1.1920928955078125e-07,
+        1.1920928955078125e-07
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        320.22674560546875,
+        895.706298828125,
+        17984.072265625
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00010453713912284002,
+        0.002108203247189522
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.379,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          6.739012903267394e-09,
+          7.319239436753833e-09,
+          1.2874779464766561e-08
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.379,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          5.5283986277743224e-09,
+          6.67540378529452e-09,
+          8.903424664197246e-09
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.379,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          5.553423498838583e-09,
+          6.737626012665032e-09,
+          8.236781035009244e-09
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  },
+  {
+    "name": "deep_sparse_matched_parameters_seed4",
+    "condition": "deep_sparse_matched_parameters",
+    "seed": 4,
+    "mask_seed": 1004,
+    "status": "completed",
+    "protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+    "source_checkpoint_sha256": "139445032419f2409992845365e12649ca445e054b02acc6f4437c4095fd3783",
+    "config": {
+      "hidden_sizes": [
+        1612,
+        1612
+      ],
+      "seed": 4,
+      "mask_seed": 1004,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 15,
+      "train_size": 45000,
+      "val_size": 5000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      1612,
+      1612,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        2476557,
+        1300521,
+        8191
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1298299,
+        8033
+      ],
+      "active_connections": 5091601,
+      "trainable_connections": 5091601,
+      "dense_connections": 10181392
+    },
+    "selected_epoch": 15,
+    "selected_validation_accuracy": 0.4482,
+    "test": {
+      "correct": 4664,
+      "n": 10000,
+      "accuracy": 0.4664
+    },
+    "test_predictions_sha256": "2394cf46ecd004614a989bbf6fa4b51e09b372db9f006285bc1589faa299b3d3",
+    "causal_probe": {
+      "status": "completed",
+      "intact_target_sensitivity_rms_by_layer": [
+        4.2119838326470926e-05,
+        0.00013582350220531225,
+        0.002531809499487281
+      ],
+      "n_examples": 20,
+      "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+        2.7189100364921615e-05,
+        8.853239705786109e-05,
+        0.0016839875606819987
+      ],
+      "equal_length_free_continuation_drift_rms_by_layer": [
+        4.723052597910282e-07,
+        1.0255648703605402e-06,
+        1.0458967153681442e-05
+      ],
+      "free_activity_rms_by_layer": [
+        0.2153579592704773,
+        0.09527237713336945,
+        0.16072048246860504
+      ],
+      "numerical_floor_by_layer": [
+        4.723052597910282e-07,
+        1.0255648703605402e-06,
+        1.0458967153681442e-05
+      ],
+      "target_sensitivity_to_numerical_floor_ratio_by_layer": [
+        89.17927008711882,
+        132.43774833820422,
+        242.07069993485078
+      ],
+      "exceeds_prespecified_10x_floor_by_layer": [
+        true,
+        true,
+        true
+      ],
+      "numerical_resolution_criteria": {
+        "version": 1,
+        "signal_to_floor_threshold": 10.0,
+        "roundoff_floor": "float32 epsilon * max(1, RMS free activity) per layer",
+        "relaxation_floor": "RMS change over an equal-length free continuation",
+        "denominator": "max(roundoff_floor, relaxation_floor)",
+        "interpretation": "A prespecified descriptive numerical-resolution screen, not a p-value, convergence proof, or guarantee of supervised credit assignment."
+      },
+      "target_change": "class+1 modulo number of classes",
+      "weights_changed": false,
+      "interpretation": "A causal intervention on the feedback pathway tests target influence on activities; it is not a proof of useful credit assignment or an exact supervised gradient.",
+      "cut_hidden2_to_hidden1_target_sensitivity_rms_by_layer": [
+        0.0,
+        0.00011840580555144697,
+        0.0024819367099553347
+      ],
+      "first_hidden_target_sensitivity_removed_fraction": 1.0
+    },
+    "inference_sensitivity": {
+      "30": {
+        "status": "completed",
+        "validation_accuracy": 0.437,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          1.400411946406166e-07,
+          3.1793339871910575e-07,
+          3.311501586722443e-06
+        ]
+      },
+      "60": {
+        "status": "completed",
+        "validation_accuracy": 0.437,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          7.588244699263669e-09,
+          8.505148585413735e-09,
+          1.3677827759295269e-08
+        ]
+      },
+      "120": {
+        "status": "completed",
+        "validation_accuracy": 0.437,
+        "n_validation_examples": 1000,
+        "prediction_disagreement_vs_primary": 0.0,
+        "probe_extra_sweep_rms_by_layer": [
+          7.095060539086262e-09,
+          8.131960882451494e-09,
+          1.326861998052209e-08
+        ]
+      }
+    },
+    "interpretation": "Frozen-protocol official test evaluation; seed0 previously exploratory. Longer-inference validation diagnostics do not alter primary test predictions or select models."
+  }
+]

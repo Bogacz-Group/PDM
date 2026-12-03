@@ -1,0 +1,13 @@
+{
+  "kind": "exploratory validation history, distinct from frozen test protocol",
+  "n_runs": 14,
+  "official_test_used": false,
+  "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014",
+  "public_implementation_reference_commit": "4b79d6e2c664e7d5946fa8e24dcc6e1410f9f424",
+  "implementation_note": "Reference commit documents the model and current reproduction drivers; the retained observations are historical exploratory runs, not claimed to have been freshly regenerated from that commit.",
+  "files": {
+    "README.md": "a6fb5ceb6997744970a7195e57d67f816a271896edd68bbfc17db085092fa33c",
+    "pilot_runs.csv": "43f8ae1c5782f734d3f5e07d5b89b3373867dac69f24c0a5af8b108d53aa8f34",
+    "validation_results.json": "ae802b00ba7ab63cea5e0497a9860f17d106a1b20c18b27d2f2525b7ec605351"
+  }
+}

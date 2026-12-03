@@ -1,0 +1,4542 @@
+[
+  {
+    "name": "shallow_output_only_seed0",
+    "condition": "shallow_output_only",
+    "config": {
+      "hidden_sizes": [
+        128
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "output_only",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 2,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": null,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      128,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        393216,
+        1280
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1280
+      ],
+      "active_connections": 395776,
+      "trainable_connections": 1280,
+      "dense_connections": 395776
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.086,
+          "correct": 86,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.1182,
+          "correct": 591,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.121,
+          "correct": 121,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            0.00012480154691729695,
+            0.0009235766483470798
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            0.00012480122677516192,
+            0.0009235765319317579
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            0.0001957023050636053,
+            0.0014357042964547873
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.1461452231742442e-08,
+            1.3891855665804087e-08
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.1079069963670918e-06,
+            8.838147778078564e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.2435184717178345,
+            0.48110055923461914
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.5022635459899902
+          ],
+          "feedback_l2_from_initial": [
+            0.0
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.1374,
+          "correct": 687,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.135,
+          "correct": 135,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            0.00012442725710570812,
+            0.0009161368361674249
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            0.0001244270388269797,
+            0.000916138116735965
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            0.0001833227142924443,
+            0.0013408823870122433
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.0150405849174149e-08,
+            9.358926966740455e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.3725092458116706e-06,
+            1.0194039532507304e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.2482645511627197,
+            0.40033090114593506
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.6250411868095398
+          ],
+          "feedback_l2_from_initial": [
+            0.0
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.135,
+    "best_epoch": 2,
+    "exploratory_protocol_id": "initial-step1p6",
+    "effective_initial_neural_step": 1.6,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "shallow_all_seed0",
+    "condition": "shallow_all",
+    "config": {
+      "hidden_sizes": [
+        128
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 2,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": null,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      128,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        393216,
+        1280
+      ],
+      "active_feedback_by_layer": [
+        0,
+        1280
+      ],
+      "active_connections": 395776,
+      "trainable_connections": 395776,
+      "dense_connections": 395776
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.086,
+          "correct": 86,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.1464,
+          "correct": 732,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.143,
+          "correct": 143,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            0.00012712785974144936,
+            0.0008705303189344704
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            0.0001271274668397382,
+            0.0008705307263880968
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            0.00016046810196712613,
+            0.0011408012360334396
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            3.6702079597716875e-08,
+            1.5939940922748974e-08
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            7.791775828991376e-07,
+            2.866189845462941e-07
+          ],
+          "activity_max_abs_by_layer": [
+            7.8541669845581055,
+            0.729810357093811
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            1.7177457809448242,
+            0.5718828439712524
+          ],
+          "feedback_l2_from_initial": [
+            0.7496076822280884
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.164,
+          "correct": 820,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.15,
+          "correct": 150,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            0.00012255315959919244,
+            0.000829797238111496
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            0.00012255448382347822,
+            0.0008297991007566452
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            0.00016273680375888944,
+            0.0011249376693740487
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            3.2305177199987156e-08,
+            2.1223048207730244e-08
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            6.112458663665166e-07,
+            1.8528383805005433e-07
+          ],
+          "activity_max_abs_by_layer": [
+            8.450058937072754,
+            0.6612741351127625
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            2.073237180709839,
+            0.6799542307853699
+          ],
+          "feedback_l2_from_initial": [
+            0.9089229702949524
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.15,
+    "best_epoch": 2,
+    "exploratory_protocol_id": "initial-step1p6",
+    "effective_initial_neural_step": 1.6,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "deep_output_only_seed0",
+    "condition": "deep_output_only",
+    "config": {
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "output_only",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 2,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": null,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      128,
+      128,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        393216,
+        16384,
+        1280
+      ],
+      "active_feedback_by_layer": [
+        0,
+        16384,
+        1280
+      ],
+      "active_connections": 428544,
+      "trainable_connections": 1280,
+      "dense_connections": 428544
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.101,
+          "correct": 101,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.0834,
+          "correct": 417,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.111,
+          "correct": 111,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            0.00041726697236299515,
+            0.00046720230602659285,
+            0.000927495420910418
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            7.634644862264395e-05,
+            0.0001431628770660609,
+            0.0009103943593800068
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            0.0001026279860525392,
+            0.00021150129032321274,
+            0.0013717777328565717
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            0.0002806767588481307,
+            0.00025475758593529463,
+            0.00015964887279551476
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            0.0012040926376357675,
+            0.0012735157506540418,
+            0.0008863633265718818
+          ],
+          "activity_max_abs_by_layer": [
+            1.2138243913650513,
+            0.45418184995651245,
+            0.2900708019733429
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.0,
+            0.07042261958122253
+          ],
+          "feedback_l2_from_initial": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.0926,
+          "correct": 463,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.111,
+          "correct": 111,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            0.00044439040357246995,
+            0.000497473927680403,
+            0.0009325824212282896
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            7.60742841521278e-05,
+            0.0001427221141057089,
+            0.0009110104874707758
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            0.00010188323358306661,
+            0.000210821715882048,
+            0.0013619158416986465
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            0.00028826564084738493,
+            0.00026487826835364103,
+            0.0001580974494572729
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            0.00127347931265831,
+            0.0013574294280260801,
+            0.0009057888528332114
+          ],
+          "activity_max_abs_by_layer": [
+            1.213676929473877,
+            0.45152804255485535,
+            0.2697450816631317
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.0,
+            0.1305614858865738
+          ],
+          "feedback_l2_from_initial": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.111,
+    "best_epoch": 1,
+    "exploratory_protocol_id": "initial-step1p6",
+    "effective_initial_neural_step": 1.6,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "deep_all_seed0",
+    "condition": "deep_all",
+    "config": {
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 2,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": null,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      128,
+      128,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        393216,
+        16384,
+        1280
+      ],
+      "active_feedback_by_layer": [
+        0,
+        16384,
+        1280
+      ],
+      "active_connections": 428544,
+      "trainable_connections": 428544,
+      "dense_connections": 428544
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.101,
+          "correct": 101,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.074,
+          "correct": 370,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.09,
+          "correct": 90,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            0.00042283287621103227,
+            0.0005217433790676296,
+            0.0008680178434588015
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.997854193788953e-05,
+            0.0001091434241971001,
+            0.000811360776424408
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            8.600766159361228e-05,
+            0.00017798178305383772,
+            0.0012733038747683167
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            0.0002602466265670955,
+            0.0002569204953033477,
+            0.00015050293586682528
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            0.00118510820902884,
+            0.0014228839427232742,
+            0.0008478518575429916
+          ],
+          "activity_max_abs_by_layer": [
+            2.8504557609558105,
+            1.072364091873169,
+            0.7061647176742554
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.9811609387397766,
+            0.2862675189971924,
+            0.10904062539339066
+          ],
+          "feedback_l2_from_initial": [
+            0.14623910188674927,
+            0.1288805454969406
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.0932,
+          "correct": 466,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.103,
+          "correct": 103,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            0.0006014417740516365,
+            0.0006233284366317093,
+            0.0008647138020023704
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            5.19354289281182e-05,
+            0.0001232567010447383,
+            0.0008187743369489908
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            7.410171383526176e-05,
+            0.00016401037282776088,
+            0.0011147665791213512
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            0.0003595463349483907,
+            0.000315703684464097,
+            0.00013912023860029876
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            0.0016655820654705167,
+            0.0017012011958286166,
+            0.000892992306035012
+          ],
+          "activity_max_abs_by_layer": [
+            5.157629013061523,
+            2.241542100906372,
+            0.403392493724823
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            1.6168253421783447,
+            0.7475683689117432,
+            0.31362083554267883
+          ],
+          "feedback_l2_from_initial": [
+            0.3949907720088959,
+            0.36162737011909485
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.103,
+    "best_epoch": 2,
+    "exploratory_protocol_id": "initial-step1p6",
+    "effective_initial_neural_step": 1.6,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "deep_sparse_fixed_width_seed0",
+    "condition": "deep_sparse_fixed_width",
+    "config": {
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 2,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": null,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      128,
+      128,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        196312,
+        8120,
+        650
+      ],
+      "active_feedback_by_layer": [
+        0,
+        8192,
+        654
+      ],
+      "active_connections": 213928,
+      "trainable_connections": 213928,
+      "dense_connections": 428544
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.102,
+          "correct": 102,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.083,
+          "correct": 415,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.097,
+          "correct": 97,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            2.1606116206385195e-05,
+            9.083835175260901e-05,
+            0.0009135517757385969
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            2.1603622371912934e-05,
+            9.083873737836257e-05,
+            0.0009135545114986598
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            3.1706465961178765e-05,
+            0.00013813462282996625,
+            0.001407650182954967
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            7.781490012348513e-07,
+            6.459460450969345e-07,
+            2.6954555210068065e-07
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.0741662663349416e-05,
+            1.0749044122349005e-05,
+            5.125278221385088e-06
+          ],
+          "activity_max_abs_by_layer": [
+            0.9263371825218201,
+            0.235431969165802,
+            0.12243085354566574
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.15328560769557953,
+            0.0735759288072586,
+            0.03695306181907654
+          ],
+          "feedback_l2_from_initial": [
+            0.03677644208073616,
+            0.03824083134531975
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.0822,
+          "correct": 411,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.089,
+          "correct": 89,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            2.1329014998627827e-05,
+            9.226940892403945e-05,
+            0.0008987570181488991
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            2.1324520275811665e-05,
+            9.227131522493437e-05,
+            0.0008987574838101864
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            3.195781755493954e-05,
+            0.0001404865615768358,
+            0.0013991094892844558
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            6.038706032995833e-07,
+            4.94790413085866e-07,
+            1.9380263438506518e-07
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.131837325374363e-05,
+            1.1334755981806666e-05,
+            5.021920514991507e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.1234828233718872,
+            0.27467840909957886,
+            0.13284361362457275
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.3069717586040497,
+            0.1506497859954834,
+            0.07579275965690613
+          ],
+          "feedback_l2_from_initial": [
+            0.0750526487827301,
+            0.07697910070419312
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.097,
+    "best_epoch": 1,
+    "exploratory_protocol_id": "initial-step1p6",
+    "effective_initial_neural_step": 1.6,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "deep_sparse_matched_parameters_seed0",
+    "condition": "deep_sparse_matched_parameters",
+    "config": {
+      "hidden_sizes": [
+        240,
+        240
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 2,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": null,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      240,
+      240,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        368029,
+        28615,
+        1168
+      ],
+      "active_feedback_by_layer": [
+        0,
+        28813,
+        1190
+      ],
+      "active_connections": 427815,
+      "trainable_connections": 427815,
+      "dense_connections": 857280
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.081,
+          "correct": 81,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.0998,
+          "correct": 499,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.094,
+          "correct": 94,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.2843997865275014e-05,
+            5.0708549679256976e-05,
+            0.0006900563603267074
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.2845232959080022e-05,
+            5.070888073532842e-05,
+            0.0006900537409819663
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.4167682568076998e-05,
+            9.49300592765212e-05,
+            0.0013053246075287461
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            3.648341078132944e-07,
+            2.84147290585679e-07,
+            9.723596150479352e-08
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            6.153469257696997e-06,
+            5.520028480532346e-06,
+            1.8781163362291409e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.2432767152786255,
+            0.24658280611038208,
+            0.0711548700928688
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.1522492915391922,
+            0.09573802351951599,
+            0.045377351343631744
+          ],
+          "feedback_l2_from_initial": [
+            0.04780388996005058,
+            0.04734990745782852
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.1202,
+          "correct": 601,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.104,
+          "correct": 104,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.5061727935972158e-05,
+            6.0504131397465244e-05,
+            0.0008119877893477678
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.5066193554957863e-05,
+            6.0506594309117645e-05,
+            0.0008119861595332623
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.733241126406938e-05,
+            0.00010932002624031156,
+            0.001499288366176188
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            3.4811159821401816e-07,
+            2.675231485227414e-07,
+            9.511619936120042e-08
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            8.780438292887993e-06,
+            8.279072062578052e-06,
+            3.178698761985288e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.198818564414978,
+            0.2436487376689911,
+            0.07963031530380249
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.310075581073761,
+            0.20192670822143555,
+            0.09610504657030106
+          ],
+          "feedback_l2_from_initial": [
+            0.1009470522403717,
+            0.10058564692735672
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.104,
+    "best_epoch": 2,
+    "exploratory_protocol_id": "initial-step1p6",
+    "effective_initial_neural_step": 1.6,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "deep_all_seed0",
+    "condition": "deep_all",
+    "config": {
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 5,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 0.6,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      128,
+      128,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        393216,
+        16384,
+        1280
+      ],
+      "active_feedback_by_layer": [
+        0,
+        16384,
+        1280
+      ],
+      "active_connections": 428544,
+      "trainable_connections": 428544,
+      "dense_connections": 428544
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.101,
+          "correct": 101,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.074,
+          "correct": 370,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.091,
+          "correct": 91,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            3.773510979954153e-05,
+            0.000121220902656205,
+            0.0009209765121340752
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            3.797562385443598e-05,
+            0.00012166921078460291,
+            0.0009246073896065354
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            5.659242015099153e-05,
+            0.00017854799807537347,
+            0.0013719830894842744
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.257428039025399e-06,
+            2.0008253613923443e-06,
+            8.047433766478207e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.684217977526714e-06,
+            2.7740845780499512e-06,
+            1.0258909242111258e-05
+          ],
+          "activity_max_abs_by_layer": [
+            1.8152753114700317,
+            0.5798336863517761,
+            0.36050549149513245
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.3726974129676819,
+            0.19291387498378754,
+            0.08791695535182953
+          ],
+          "feedback_l2_from_initial": [
+            0.09202347695827484,
+            0.08773825317621231
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.099,
+          "correct": 495,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.111,
+          "correct": 111,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            3.6156146961729974e-05,
+            0.00012026285548927262,
+            0.0008785175741650164
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            3.646016193670221e-05,
+            0.00012069747754139826,
+            0.0008818632923066616
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            6.006515832268633e-05,
+            0.00018882739823311567,
+            0.0013812331017106771
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.2810552334485692e-06,
+            1.9566477931221016e-06,
+            7.060714779072441e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.611180664440326e-06,
+            2.598285846033832e-06,
+            8.785969839664176e-06
+          ],
+          "activity_max_abs_by_layer": [
+            3.880504608154297,
+            1.2663010358810425,
+            0.342410147190094
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.8335014581680298,
+            0.579806387424469,
+            0.26201045513153076
+          ],
+          "feedback_l2_from_initial": [
+            0.27453890442848206,
+            0.2704327702522278
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "accuracy": 0.1218,
+          "correct": 609,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.126,
+          "correct": 126,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            3.380470661795698e-05,
+            0.000105052582512144,
+            0.000729872437659651
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            3.437135455897078e-05,
+            0.00010519341594772413,
+            0.0007318157004192472
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            6.011462028254755e-05,
+            0.00018257481860928237,
+            0.0012922557070851326
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.584139681654051e-06,
+            2.3386326120089507e-06,
+            8.181919838534668e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.5996995443856576e-06,
+            2.4584383027104195e-06,
+            7.577370979561238e-06
+          ],
+          "activity_max_abs_by_layer": [
+            5.026702404022217,
+            1.7775553464889526,
+            0.42562785744667053
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            1.1359196901321411,
+            0.8362095952033997,
+            0.3832433521747589
+          ],
+          "feedback_l2_from_initial": [
+            0.4035845994949341,
+            0.398175448179245
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "train": {
+          "accuracy": 0.1138,
+          "correct": 569,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.115,
+          "correct": 115,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            3.998128158855252e-05,
+            0.00011910760076716542,
+            0.000809341378044337
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.030446507385932e-05,
+            0.00011939080286538228,
+            0.0008114372612908483
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            6.719400698784739e-05,
+            0.00020110855984967202,
+            0.0013843264896422625
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            2.2806348169979174e-06,
+            3.5270250009489246e-06,
+            1.2629031516553368e-05
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.875301336440316e-06,
+            2.816977712427615e-06,
+            8.884248018148355e-06
+          ],
+          "activity_max_abs_by_layer": [
+            5.340976238250732,
+            1.9474478960037231,
+            0.409058541059494
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            1.362397313117981,
+            0.9653076529502869,
+            0.42855530977249146
+          ],
+          "feedback_l2_from_initial": [
+            0.4711863398551941,
+            0.44758903980255127
+          ]
+        }
+      },
+      {
+        "epoch": 5,
+        "train": {
+          "accuracy": 0.1194,
+          "correct": 597,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.116,
+          "correct": 116,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            4.595432983478531e-05,
+            0.00012920224980916828,
+            0.0008401127415709198
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.660226113628596e-05,
+            0.00013051272253505886,
+            0.0008459305390715599
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            7.062286022119224e-05,
+            0.0002074230433208868,
+            0.001385479117743671
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            3.000760898430599e-06,
+            4.554170118353795e-06,
+            1.567665094626136e-05
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            2.2466595055448124e-06,
+            3.2343916700483533e-06,
+            9.833216608967632e-06
+          ],
+          "activity_max_abs_by_layer": [
+            5.934311866760254,
+            2.309081792831421,
+            0.4932692348957062
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            1.6401100158691406,
+            1.134020447731018,
+            0.48069125413894653
+          ],
+          "feedback_l2_from_initial": [
+            0.557152271270752,
+            0.5004886388778687
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.126,
+    "best_epoch": 3,
+    "exploratory_protocol_id": "drift-check-step0p6",
+    "effective_initial_neural_step": 0.6,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "deep_output_only_seed0",
+    "condition": "deep_output_only",
+    "config": {
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "output_only",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 5,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 0.6,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      128,
+      128,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        393216,
+        16384,
+        1280
+      ],
+      "active_feedback_by_layer": [
+        0,
+        16384,
+        1280
+      ],
+      "active_connections": 428544,
+      "trainable_connections": 1280,
+      "dense_connections": 428544
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.101,
+          "correct": 101,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.0834,
+          "correct": 417,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.11,
+          "correct": 110,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            3.658354398794472e-05,
+            0.00011817026825156063,
+            0.000889524002559483
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            3.6680608900496736e-05,
+            0.00011809741408796981,
+            0.0008894903003238142
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            5.462651824927889e-05,
+            0.0001726610935293138,
+            0.0013385569909587502
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.0077459364765673e-06,
+            1.570854578858416e-06,
+            6.249310899875127e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.599188522050099e-06,
+            2.578857447588234e-06,
+            9.408739060745575e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.2137876749038696,
+            0.45361554622650146,
+            0.2913423776626587
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.0,
+            0.06925518065690994
+          ],
+          "feedback_l2_from_initial": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.091,
+          "correct": 455,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.108,
+          "correct": 108,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            3.685089177452028e-05,
+            0.00011861469101859257,
+            0.000889082788489759
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            3.6957182601327077e-05,
+            0.0001185495566460304,
+            0.0008898029336705804
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            5.5226755648618564e-05,
+            0.00017322952044196427,
+            0.0013340243604034185
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.1266420187894255e-06,
+            1.766321474860888e-06,
+            6.917563950992189e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.6365297597076278e-06,
+            2.6461839297553524e-06,
+            9.662341653893236e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.2136321067810059,
+            0.45097821950912476,
+            0.2715936303138733
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.0,
+            0.12994307279586792
+          ],
+          "feedback_l2_from_initial": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "accuracy": 0.0996,
+          "correct": 498,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.118,
+          "correct": 118,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            3.7086290831211954e-05,
+            0.00011878516670549288,
+            0.0008902237750589848
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            3.7163634260650724e-05,
+            0.00011868707224493846,
+            0.0008911499171517789
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            5.6073487940011546e-05,
+            0.00017551497148815542,
+            0.0013527724659070373
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.2813669627576019e-06,
+            1.985826429518056e-06,
+            7.820115570211783e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.6461219729535514e-06,
+            2.658950506884139e-06,
+            9.813115866563749e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.213404655456543,
+            0.45013439655303955,
+            0.25670671463012695
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.0,
+            0.18344250321388245
+          ],
+          "feedback_l2_from_initial": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "train": {
+          "accuracy": 0.1024,
+          "correct": 512,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.122,
+          "correct": 122,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            4.067540794494562e-05,
+            0.0001274369569728151,
+            0.0009564608917571604
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.083816384081729e-05,
+            0.00012748566223308444,
+            0.000957754731643945
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            5.972875442239456e-05,
+            0.0001859424519352615,
+            0.001409784541465342
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.397515916323755e-06,
+            2.150870614059386e-06,
+            8.533877007721458e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.816898247852805e-06,
+            2.9222485409263754e-06,
+            1.1129667655040976e-05
+          ],
+          "activity_max_abs_by_layer": [
+            1.2130978107452393,
+            0.4503021538257599,
+            0.24563772976398468
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.0,
+            0.23088784515857697
+          ],
+          "feedback_l2_from_initial": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "epoch": 5,
+        "train": {
+          "accuracy": 0.1056,
+          "correct": 528,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.129,
+          "correct": 129,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            4.068048656336032e-05,
+            0.00012725262786261737,
+            0.0009558542515151203
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.0922554035205394e-05,
+            0.00012746969878207892,
+            0.0009580079349689186
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            6.056594429537654e-05,
+            0.0001916906621772796,
+            0.001450158772058785
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.5225879224090022e-06,
+            2.328295977349626e-06,
+            9.193062396661844e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.8264477148477454e-06,
+            2.918446625699289e-06,
+            1.1139388334413525e-05
+          ],
+          "activity_max_abs_by_layer": [
+            1.2127842903137207,
+            0.4511445164680481,
+            0.25123322010040283
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.0,
+            0.2733418047428131
+          ],
+          "feedback_l2_from_initial": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.129,
+    "best_epoch": 5,
+    "exploratory_protocol_id": "drift-check-step0p6",
+    "effective_initial_neural_step": 0.6,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "deep_sparse_fixed_width_seed0",
+    "condition": "deep_sparse_fixed_width",
+    "config": {
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 5,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 0.6,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      128,
+      128,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        196312,
+        8120,
+        650
+      ],
+      "active_feedback_by_layer": [
+        0,
+        8192,
+        654
+      ],
+      "active_connections": 213928,
+      "trainable_connections": 213928,
+      "dense_connections": 428544
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.102,
+          "correct": 102,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.081,
+          "correct": 405,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.097,
+          "correct": 97,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.960472945938818e-05,
+            8.886042633093894e-05,
+            0.0009125108481384814
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.9542532754712738e-05,
+            8.874871855368838e-05,
+            0.0009119822643697262
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.81107822956983e-05,
+            0.00013039323675911874,
+            0.0013653828063979745
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            2.0153139246303908e-07,
+            4.379048164082633e-07,
+            2.3927816528157564e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            8.444093282378162e-07,
+            1.8296374264537008e-06,
+            9.215372301696334e-06
+          ],
+          "activity_max_abs_by_layer": [
+            0.8933446407318115,
+            0.22867856919765472,
+            0.12056823819875717
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.13944172859191895,
+            0.07072833925485611,
+            0.03630976378917694
+          ],
+          "feedback_l2_from_initial": [
+            0.035429906100034714,
+            0.03772762045264244
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.0812,
+          "correct": 406,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.084,
+          "correct": 84,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.8910359358415008e-05,
+            8.51873483043164e-05,
+            0.0008701952756382525
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.8827980966307223e-05,
+            8.50697178975679e-05,
+            0.0008696638979017735
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.744129415077623e-05,
+            0.00012796254304703325,
+            0.001338305650278926
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            2.1680489226127975e-07,
+            4.6899731387384236e-07,
+            2.517628445275477e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            8.161605364875868e-07,
+            1.739040385473345e-06,
+            8.613936188339721e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.0630083084106445,
+            0.26549458503723145,
+            0.13263976573944092
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.27839964628219604,
+            0.14400863647460938,
+            0.07406403869390488
+          ],
+          "feedback_l2_from_initial": [
+            0.07194118201732635,
+            0.07570245862007141
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "accuracy": 0.0886,
+          "correct": 443,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.088,
+          "correct": 88,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.9952671209466644e-05,
+            8.790086576482281e-05,
+            0.000876031001098454
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.9874878489645198e-05,
+            8.779665222391486e-05,
+            0.0008756707538850605
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            3.085952266701497e-05,
+            0.0001369196397718042,
+            0.001402948284521699
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            2.767412468074326e-07,
+            5.983911250950769e-07,
+            3.1734034564578906e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            8.687970876053441e-07,
+            1.816834583223681e-06,
+            8.889303899195511e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.224475383758545,
+            0.2973722219467163,
+            0.1549009382724762
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.42073532938957214,
+            0.22371649742126465,
+            0.11457929760217667
+          ],
+          "feedback_l2_from_initial": [
+            0.11191149055957794,
+            0.11495433747768402
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "train": {
+          "accuracy": 0.0932,
+          "correct": 466,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.096,
+          "correct": 96,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            2.173227403545752e-05,
+            9.392165520694107e-05,
+            0.000941862934269011
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            2.1755708075943403e-05,
+            9.398454130860046e-05,
+            0.0009419757989235222
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            3.206873225281015e-05,
+            0.00014121198910288513,
+            0.0014373003505170345
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            3.5570207046475844e-07,
+            7.604706411257212e-07,
+            3.9159053812909406e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            9.417391311217216e-07,
+            1.9739538856811123e-06,
+            9.66438528848812e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.3725484609603882,
+            0.35493025183677673,
+            0.1810906082391739
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.5610312223434448,
+            0.3097416162490845,
+            0.1568237692117691
+          ],
+          "feedback_l2_from_initial": [
+            0.15571868419647217,
+            0.15501393377780914
+          ]
+        }
+      },
+      {
+        "epoch": 5,
+        "train": {
+          "accuracy": 0.096,
+          "correct": 480,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.099,
+          "correct": 99,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            2.3467091523343697e-05,
+            0.0001000784759526141,
+            0.0009917084826156497
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            2.35652278206544e-05,
+            0.00010029701661551371,
+            0.000992686953395605
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            3.351421401021071e-05,
+            0.00014546437887474895,
+            0.0014619180001318455
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            4.582996666613326e-07,
+            9.673890417616349e-07,
+            4.88892919747741e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.009459651868383e-06,
+            2.0670202047767816e-06,
+            9.791599950403906e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.6576427221298218,
+            0.40834736824035645,
+            0.2122775763273239
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.7005526423454285,
+            0.4004861116409302,
+            0.19928430020809174
+          ],
+          "feedback_l2_from_initial": [
+            0.20293615758419037,
+            0.19530093669891357
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.099,
+    "best_epoch": 5,
+    "exploratory_protocol_id": "drift-check-step0p6",
+    "effective_initial_neural_step": 0.6,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "deep_sparse_matched_parameters_seed0",
+    "condition": "deep_sparse_matched_parameters",
+    "config": {
+      "hidden_sizes": [
+        240,
+        240
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 5,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 0.6,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      240,
+      240,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        368029,
+        28615,
+        1168
+      ],
+      "active_feedback_by_layer": [
+        0,
+        28813,
+        1190
+      ],
+      "active_connections": 427815,
+      "trainable_connections": 427815,
+      "dense_connections": 857280
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.081,
+          "correct": 81,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.1006,
+          "correct": 503,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.097,
+          "correct": 97,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.1150858881592285e-05,
+            4.754894689540379e-05,
+            0.0006709925946779549
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.1146637007186655e-05,
+            4.7546622226946056e-05,
+            0.0006710925372317433
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.0886189304292202e-05,
+            8.795195753918961e-05,
+            0.001250872970558703
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            8.13624509987676e-08,
+            1.6050459805683204e-07,
+            1.1246169151490903e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            4.942165787724662e-07,
+            1.028526980917377e-06,
+            6.914705409144517e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.2396177053451538,
+            0.24723421037197113,
+            0.07170838862657547
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.13595984876155853,
+            0.09053285419940948,
+            0.044164206832647324
+          ],
+          "feedback_l2_from_initial": [
+            0.04521738737821579,
+            0.046085961163043976
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.1132,
+          "correct": 566,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.101,
+          "correct": 101,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.3388023944571614e-05,
+            5.6816163123585284e-05,
+            0.0007988969446159899
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.3379091797105502e-05,
+            5.68089890293777e-05,
+            0.0007989585865288973
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.3892634999356233e-05,
+            0.00010143666440853849,
+            0.0014477784279733896
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            9.807334322431416e-08,
+            1.9874275380971085e-07,
+            1.4003036312715267e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            5.854378741787514e-07,
+            1.2050195437041111e-06,
+            8.064163012022618e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.1878077983856201,
+            0.24533991515636444,
+            0.08118673413991928
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.27762213349342346,
+            0.18974874913692474,
+            0.0927300825715065
+          ],
+          "feedback_l2_from_initial": [
+            0.0948726013302803,
+            0.09711863100528717
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "accuracy": 0.1312,
+          "correct": 656,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.123,
+          "correct": 123,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.4681255379400682e-05,
+            6.231243605725467e-05,
+            0.0008828971767798066
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.4681540960737038e-05,
+            6.233121530385688e-05,
+            0.000883173372130841
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.5119985366472974e-05,
+            0.00010610469325911254,
+            0.0015141970943659544
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.2135011218106229e-07,
+            2.479590648363228e-07,
+            1.7451905023335712e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            6.407300929822668e-07,
+            1.3126394833307131e-06,
+            8.847038770909421e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.1399431228637695,
+            0.29927581548690796,
+            0.10417544096708298
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.42223480343818665,
+            0.30129486322402954,
+            0.1475444883108139
+          ],
+          "feedback_l2_from_initial": [
+            0.15082240104675293,
+            0.15529102087020874
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "train": {
+          "accuracy": 0.1408,
+          "correct": 704,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.144,
+          "correct": 144,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.590899410075508e-05,
+            6.768297316739336e-05,
+            0.0009625532547943294
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.5914452887955122e-05,
+            6.768799357814714e-05,
+            0.0009630067506805062
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.545460120018106e-05,
+            0.00010894752631429583,
+            0.001561255776323378
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.8025163228685415e-07,
+            3.5569610190577805e-07,
+            2.4417554413957987e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            7.04996978129202e-07,
+            1.4578475884263753e-06,
+            9.965885510609951e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.248884677886963,
+            0.37293127179145813,
+            0.15121324360370636
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.5652037858963013,
+            0.4236365556716919,
+            0.20736458897590637
+          ],
+          "feedback_l2_from_initial": [
+            0.21231551468372345,
+            0.21929676830768585
+          ]
+        }
+      },
+      {
+        "epoch": 5,
+        "train": {
+          "accuracy": 0.1474,
+          "correct": 737,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.147,
+          "correct": 147,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.7159954950329848e-05,
+            7.436009764205664e-05,
+            0.0010615956271067262
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.7192553059430793e-05,
+            7.446404924849048e-05,
+            0.0010630028555169702
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.6221303414786234e-05,
+            0.00011405434634070843,
+            0.0016298179980367422
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            2.910182672621886e-07,
+            5.654265464727359e-07,
+            3.634206905189785e-06
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            7.697591399846715e-07,
+            1.6248513929895125e-06,
+            1.1109707884315867e-05
+          ],
+          "activity_max_abs_by_layer": [
+            1.4996693134307861,
+            0.500410258769989,
+            0.2142704427242279
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.7169973850250244,
+            0.5624950528144836,
+            0.27246493101119995
+          ],
+          "feedback_l2_from_initial": [
+            0.28249627351760864,
+            0.2898446023464203
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.147,
+    "best_epoch": 5,
+    "exploratory_protocol_id": "drift-check-step0p6",
+    "effective_initial_neural_step": 0.6,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "deep_all_seed0",
+    "condition": "deep_all",
+    "config": {
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 5,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      128,
+      128,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        393216,
+        16384,
+        1280
+      ],
+      "active_feedback_by_layer": [
+        0,
+        16384,
+        1280
+      ],
+      "active_connections": 428544,
+      "trainable_connections": 428544,
+      "dense_connections": 428544
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.101,
+          "correct": 101,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.0742,
+          "correct": 371,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.088,
+          "correct": 88,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            4.2012376070488244e-05,
+            0.00012808672909159213,
+            0.0009382646530866623
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.2012150515802205e-05,
+            0.00012808677274733782,
+            0.0009382662829011679
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            6.181604840094224e-05,
+            0.00018477962294127792,
+            0.001370393903926015
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            9.159637492928141e-09,
+            6.914546712977199e-09,
+            6.715706213356043e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.4389888747246005e-07,
+            2.49712172717409e-07,
+            9.190779337586719e-07
+          ],
+          "activity_max_abs_by_layer": [
+            2.1497111320495605,
+            0.6076290011405945,
+            0.3591001331806183
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.40577858686447144,
+            0.2075868397951126,
+            0.09258682280778885
+          ],
+          "feedback_l2_from_initial": [
+            0.09936497360467911,
+            0.09316429495811462
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.0858,
+          "correct": 429,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.093,
+          "correct": 93,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            4.149895903537981e-05,
+            0.00012425414752215147,
+            0.0008790311985649168
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.149912274442613e-05,
+            0.00012425350723788142,
+            0.000879031082149595
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            6.922031025169417e-05,
+            0.00019964261446148157,
+            0.0014119816478341818
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.6121935786372887e-08,
+            1.2848969888068495e-08,
+            7.997588369335062e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.367432247434408e-07,
+            2.132136245336369e-07,
+            7.89185207850096e-07
+          ],
+          "activity_max_abs_by_layer": [
+            4.557291507720947,
+            1.4205007553100586,
+            0.314349889755249
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.9030290842056274,
+            0.6204354763031006,
+            0.27019330859184265
+          ],
+          "feedback_l2_from_initial": [
+            0.2957645356655121,
+            0.28016096353530884
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "accuracy": 0.1184,
+          "correct": 592,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.111,
+          "correct": 111,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            4.55776862509083e-05,
+            0.00012555783905554563,
+            0.0008254674612544477
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.557807187666185e-05,
+            0.00012555760622490197,
+            0.000825465947855264
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            7.270662899827585e-05,
+            0.00020273377595003694,
+            0.0013717341935262084
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            1.8961038961151644e-08,
+            1.695699047843391e-08,
+            7.307976890302825e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.4564884054379945e-07,
+            2.1422924589842296e-07,
+            7.024165711300157e-07
+          ],
+          "activity_max_abs_by_layer": [
+            5.628918170928955,
+            2.0719738006591797,
+            0.46090376377105713
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            1.207135796546936,
+            0.8696097135543823,
+            0.3932643532752991
+          ],
+          "feedback_l2_from_initial": [
+            0.41927963495254517,
+            0.4088788330554962
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "train": {
+          "accuracy": 0.1154,
+          "correct": 577,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.113,
+          "correct": 113,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            5.113143561175093e-05,
+            0.0001332951505901292,
+            0.0008488665334880352
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            5.113209772389382e-05,
+            0.00013329532521311194,
+            0.0008488648454658687
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            7.454400474671274e-05,
+            0.00020317571761552244,
+            0.0013497034087777138
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            2.0109123255451777e-08,
+            1.8361168585556698e-08,
+            8.411407570463325e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.8267276402639254e-07,
+            2.660879374616343e-07,
+            8.635683457214327e-07
+          ],
+          "activity_max_abs_by_layer": [
+            5.494818210601807,
+            2.075754165649414,
+            0.4914887547492981
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            1.4018397331237793,
+            0.9923874139785767,
+            0.4344840943813324
+          ],
+          "feedback_l2_from_initial": [
+            0.47939810156822205,
+            0.45577874779701233
+          ]
+        }
+      },
+      {
+        "epoch": 5,
+        "train": {
+          "accuracy": 0.128,
+          "correct": 640,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.119,
+          "correct": 119,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            5.997313928673975e-05,
+            0.00014690747775603086,
+            0.0008774296147748828
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            5.9973899624310434e-05,
+            0.0001469079143134877,
+            0.0008774298476055264
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            8.391075243707746e-05,
+            0.0002209182275692001,
+            0.0013720931019634008
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            2.0891446794735202e-08,
+            2.1298877328490562e-08,
+            1.2337871169165737e-08
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            2.0866312411271792e-07,
+            2.8130693863204215e-07,
+            7.874732546042651e-07
+          ],
+          "activity_max_abs_by_layer": [
+            5.771679401397705,
+            2.29508376121521,
+            0.5502424836158752
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            1.6456995010375977,
+            1.1522279977798462,
+            0.4842824339866638
+          ],
+          "feedback_l2_from_initial": [
+            0.5621457695960999,
+            0.5114497542381287
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.119,
+    "best_epoch": 5,
+    "exploratory_protocol_id": "drift-check-step1p0",
+    "effective_initial_neural_step": 1.0,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "deep_output_only_seed0",
+    "condition": "deep_output_only",
+    "config": {
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 1.0,
+      "learning": "output_only",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 5,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      128,
+      128,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        393216,
+        16384,
+        1280
+      ],
+      "active_feedback_by_layer": [
+        0,
+        16384,
+        1280
+      ],
+      "active_connections": 428544,
+      "trainable_connections": 1280,
+      "dense_connections": 428544
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.101,
+          "correct": 101,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.0834,
+          "correct": 417,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.111,
+          "correct": 111,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            4.143172191106714e-05,
+            0.0001253825903404504,
+            0.0009139352478086948
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.143193655181676e-05,
+            0.00012538288137875497,
+            0.0009139361209236085
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            6.201524229254574e-05,
+            0.00018330446619074792,
+            0.001373734325170517
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            6.181986922371152e-09,
+            5.499845023848593e-09,
+            5.776213729546953e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.401033671299956e-07,
+            2.3130733950438298e-07,
+            8.707673373464786e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.2137458324432373,
+            0.4537883698940277,
+            0.2889602780342102
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.0,
+            0.06922503560781479
+          ],
+          "feedback_l2_from_initial": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.0912,
+          "correct": 456,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.11,
+          "correct": 110,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            4.17407245549839e-05,
+            0.0001260538410861045,
+            0.0009149314719252288
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.174084824626334e-05,
+            0.00012605427764356136,
+            0.0009149325196631253
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            6.282192043727264e-05,
+            0.00018450363131705672,
+            0.0013724865857511759
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            6.49156373100368e-09,
+            5.593622898203421e-09,
+            5.8360440924332124e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.506625011415963e-07,
+            2.454188177125616e-07,
+            9.157470231002662e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.2135369777679443,
+            0.4513431191444397,
+            0.2679213881492615
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.0,
+            0.12875841557979584
+          ],
+          "feedback_l2_from_initial": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "accuracy": 0.0998,
+          "correct": 499,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.118,
+          "correct": 118,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            4.206913217785768e-05,
+            0.00012634784798137844,
+            0.0009162681526504457
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.206936864648014e-05,
+            0.00012634819722734392,
+            0.0009162698988802731
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            6.284833216341212e-05,
+            0.00018469987844582647,
+            0.001373761217109859
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            6.699671040166777e-09,
+            5.689105186945653e-09,
+            6.481082337472799e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.554111150880999e-07,
+            2.5147002702397003e-07,
+            9.360924764223455e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.2132891416549683,
+            0.45044589042663574,
+            0.2523847222328186
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.0,
+            0.1804734766483307
+          ],
+          "feedback_l2_from_initial": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "train": {
+          "accuracy": 0.1042,
+          "correct": 521,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.122,
+          "correct": 122,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            4.64469994767569e-05,
+            0.00013652213965542614,
+            0.0009858497651293874
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.64469994767569e-05,
+            0.00013652231427840889,
+            0.0009858511621132493
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            6.739304808434099e-05,
+            0.00019693262584041804,
+            0.0014462909894064069
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            7.1339032459150076e-09,
+            5.803691305317216e-09,
+            7.45389083789405e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.802975759801484e-07,
+            3.019424639205681e-07,
+            1.1573928304642322e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.2129820585250854,
+            0.4506382346153259,
+            0.24102215468883514
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.0,
+            0.2258753478527069
+          ],
+          "feedback_l2_from_initial": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "epoch": 5,
+        "train": {
+          "accuracy": 0.1058,
+          "correct": 529,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.134,
+          "correct": 134,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            4.6282973926281556e-05,
+            0.00013576628407463431,
+            0.0009853801457211375
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            4.628307215170935e-05,
+            0.00013576656056102365,
+            0.000985380494967103
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            6.813195795984939e-05,
+            0.00020037910144310445,
+            0.0014642516616731882
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            6.7192353903067215e-09,
+            5.861963803255321e-09,
+            7.3920154441964314e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            1.773792348558345e-07,
+            2.8722797651425935e-07,
+            1.1278717693130602e-06
+          ],
+          "activity_max_abs_by_layer": [
+            1.2126492261886597,
+            0.45157599449157715,
+            0.24737977981567383
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.0,
+            0.0,
+            0.26659369468688965
+          ],
+          "feedback_l2_from_initial": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.134,
+    "best_epoch": 5,
+    "exploratory_protocol_id": "drift-check-step1p0",
+    "effective_initial_neural_step": 1.0,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "deep_sparse_fixed_width_seed0",
+    "condition": "deep_sparse_fixed_width",
+    "config": {
+      "hidden_sizes": [
+        128,
+        128
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 5,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      128,
+      128,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        196312,
+        8120,
+        650
+      ],
+      "active_feedback_by_layer": [
+        0,
+        8192,
+        654
+      ],
+      "active_connections": 213928,
+      "trainable_connections": 213928,
+      "dense_connections": 428544
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.102,
+          "correct": 102,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.082,
+          "correct": 410,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.095,
+          "correct": 95,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            2.157051130780019e-05,
+            9.086550562642515e-05,
+            0.0009122513583861291
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            2.1570202079601586e-05,
+            9.086542559089139e-05,
+            0.000912251474801451
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            3.1440926250070333e-05,
+            0.00013571763702202588,
+            0.0013932533329352736
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            4.373679640679029e-09,
+            2.5053312757705726e-09,
+            2.018152756022573e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            6.196721358264767e-08,
+            1.292080611392521e-07,
+            6.909912144692498e-07
+          ],
+          "activity_max_abs_by_layer": [
+            0.9002155661582947,
+            0.22978922724723816,
+            0.11797033995389938
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.15311232209205627,
+            0.07284071296453476,
+            0.03680836781859398
+          ],
+          "feedback_l2_from_initial": [
+            0.03645728901028633,
+            0.038148585706949234
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.0822,
+          "correct": 411,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.087,
+          "correct": 87,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            2.1812758859596215e-05,
+            9.10570815904066e-05,
+            0.0008971396600827575
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            2.1812589693581685e-05,
+            9.105689241550863e-05,
+            0.0008971394854597747
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            3.183949593221769e-05,
+            0.0001374106213916093,
+            0.00138909462839365
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            5.351546761289683e-09,
+            2.8766555804082827e-09,
+            2.1293682372913736e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            6.223573478791877e-08,
+            1.2816292382922256e-07,
+            6.707041393383406e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.05854332447052,
+            0.26417669653892517,
+            0.12753461301326752
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.3055538237094879,
+            0.14890800416469574,
+            0.07544533163309097
+          ],
+          "feedback_l2_from_initial": [
+            0.07438234239816666,
+            0.07678032666444778
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "accuracy": 0.0898,
+          "correct": 449,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.089,
+          "correct": 89,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            2.2833115508547053e-05,
+            9.331607725471258e-05,
+            0.0009085853234864771
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            2.283285721205175e-05,
+            9.331605542683974e-05,
+            0.0009085850906558335
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            3.576022572815418e-05,
+            0.00014715995348524302,
+            0.0014549392508342862
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            6.040382416472312e-09,
+            3.082546218280413e-09,
+            2.8430107157362272e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            6.816730291347994e-08,
+            1.3595010273093067e-07,
+            7.079245278873714e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.2060998678207397,
+            0.2995510399341583,
+            0.14579716324806213
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.4596486985683441,
+            0.23245444893836975,
+            0.1171053946018219
+          ],
+          "feedback_l2_from_initial": [
+            0.11650042235851288,
+            0.11692657321691513
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "train": {
+          "accuracy": 0.094,
+          "correct": 470,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.098,
+          "correct": 98,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            2.6763673304230906e-05,
+            0.00010512947483221069,
+            0.0010226088343188167
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            2.676353142305743e-05,
+            0.00010512943845242262,
+            0.0010226090671494603
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            3.8438087358372286e-05,
+            0.00015490145597141236,
+            0.001530173933133483
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            5.914260636785684e-09,
+            3.7218357284984904e-09,
+            3.129962289349919e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            7.502989518570757e-08,
+            1.4782224866394245e-07,
+            7.578271379315993e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.4227793216705322,
+            0.3549368977546692,
+            0.17027555406093597
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.6072460412979126,
+            0.32159051299095154,
+            0.16014429926872253
+          ],
+          "feedback_l2_from_initial": [
+            0.16232536733150482,
+            0.15777796506881714
+          ]
+        }
+      },
+      {
+        "epoch": 5,
+        "train": {
+          "accuracy": 0.097,
+          "correct": 485,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.1,
+          "correct": 100,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            2.6546789740677923e-05,
+            0.00010460687190061435,
+            0.0010201908880844712
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            2.6546946173766628e-05,
+            0.00010460695921210572,
+            0.0010201907716691494
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            3.958255547331646e-05,
+            0.00015725914272479713,
+            0.0015286485431715846
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            8.0622823972476e-09,
+            3.931164282988675e-09,
+            3.4248492930544217e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            7.548911185040197e-08,
+            1.4976936313360056e-07,
+            7.52430480588373e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.697486400604248,
+            0.40581780672073364,
+            0.19733166694641113
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.753175675868988,
+            0.41461384296417236,
+            0.20256879925727844
+          ],
+          "feedback_l2_from_initial": [
+            0.21117258071899414,
+            0.1986621916294098
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.1,
+    "best_epoch": 5,
+    "exploratory_protocol_id": "drift-check-step1p0",
+    "effective_initial_neural_step": 1.0,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  },
+  {
+    "name": "deep_sparse_matched_parameters_seed0",
+    "condition": "deep_sparse_matched_parameters",
+    "config": {
+      "hidden_sizes": [
+        240,
+        240
+      ],
+      "seed": 0,
+      "mask_seed": 1000,
+      "split_seed": 0,
+      "density": 0.5,
+      "learning": "all",
+      "clamp": "weak",
+      "beta": 0.0025,
+      "sparse_rescale": false,
+      "epochs": 5,
+      "train_size": 5000,
+      "val_size": 1000,
+      "batch_size": 20,
+      "eval_batch_size": 200,
+      "free_steps": 30,
+      "nudged_steps": 10,
+      "neural_lr": 1.0,
+      "lr_scale": 1.0,
+      "ff_lr": null,
+      "fb_lr": null,
+      "device": "cuda",
+      "evaluate_test": false
+    },
+    "architecture": [
+      3072,
+      240,
+      240,
+      10
+    ],
+    "counts": {
+      "active_forward_by_layer": [
+        368029,
+        28615,
+        1168
+      ],
+      "active_feedback_by_layer": [
+        0,
+        28813,
+        1190
+      ],
+      "active_connections": 427815,
+      "trainable_connections": 427815,
+      "dense_connections": 857280
+    },
+    "train_indices_sha256": "44696bfacbf0ccc68b7af8461c41194bc25cb093e44d75f4ae12b981dd4bc172",
+    "validation_indices_sha256": "a14ab583a5f86add211fa7574639e801da0003c7a7badc2df2cdf0c5a5d2b75b",
+    "train_class_counts": [
+      511,
+      510,
+      506,
+      509,
+      502,
+      472,
+      500,
+      470,
+      500,
+      520
+    ],
+    "validation_class_counts": [
+      90,
+      106,
+      107,
+      98,
+      112,
+      86,
+      89,
+      85,
+      112,
+      115
+    ],
+    "torch_version": "2.9.0+cu128",
+    "numpy_version": "2.3.4",
+    "training_ff_lr_start": [
+      0.006,
+      0.006,
+      0.003
+    ],
+    "training_fb_lr_start": [
+      0.0,
+      0.003,
+      0.003
+    ],
+    "test_used_for_selection": false,
+    "test_loaded": false,
+    "output_only_definition": "Only the last forward weight matrix learns; all other forward and feedback weights stay fixed. Hidden activities still participate in recurrent inference.",
+    "sparse_definition": "Independent fixed Bernoulli masks on all used forward and feedback matrices; feedback to fixed input is unused and excluded.",
+    "initialization": "CPU Xavier initialization with legacy RNG consumption, then device transfer. Sparse rescaling only if explicitly enabled.",
+    "evaluation_batch_size_note": "Different batch sizes only change batching at inference, whose equations are independent across examples.",
+    "status": "completed",
+    "history": [
+      {
+        "epoch": 0,
+        "validation": {
+          "accuracy": 0.081,
+          "correct": 81,
+          "n": 1000
+        }
+      },
+      {
+        "epoch": 1,
+        "train": {
+          "accuracy": 0.0996,
+          "correct": 498,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.096,
+          "correct": 96,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.264715137949679e-05,
+            5.066969242761843e-05,
+            0.0006921872263774276
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.264705861103721e-05,
+            5.0669634219957516e-05,
+            0.0006921874010004103
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.395520277787e-05,
+            9.436095569981262e-05,
+            0.0012981370091438293
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            4.02563271606482e-09,
+            2.7891748910491287e-09,
+            1.3709995361210758e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            3.6966451233411135e-08,
+            7.521298073243088e-08,
+            5.1275799251016e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.2321994304656982,
+            0.24668070673942566,
+            0.07164113223552704
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.15243493020534515,
+            0.09543316811323166,
+            0.045304782688617706
+          ],
+          "feedback_l2_from_initial": [
+            0.047618426382541656,
+            0.04730738326907158
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "train": {
+          "accuracy": 0.1164,
+          "correct": 582,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.102,
+          "correct": 102,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.5475308828172274e-05,
+            6.170761480461806e-05,
+            0.0008359160274267197
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.5475310647161677e-05,
+            6.170766573632136e-05,
+            0.0008359160856343806
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.754530214588158e-05,
+            0.00010998214565915987,
+            0.0015112285036593676
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            3.5385183672076437e-09,
+            2.7569841964947273e-09,
+            1.619754330661749e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            4.2870151872875795e-08,
+            8.629605474652635e-08,
+            5.84243082357716e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.171593427658081,
+            0.24729734659194946,
+            0.08135036379098892
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.3107847571372986,
+            0.20119114220142365,
+            0.0957459956407547
+          ],
+          "feedback_l2_from_initial": [
+            0.10057096183300018,
+            0.10044906288385391
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "train": {
+          "accuracy": 0.133,
+          "correct": 665,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.134,
+          "correct": 134,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.6960242646746337e-05,
+            6.613010191358626e-05,
+            0.0009100909810513258
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.6960217180894688e-05,
+            6.613016012124717e-05,
+            0.0009100909810513258
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.8911092158523388e-05,
+            0.00011336488387314603,
+            0.0015647502150386572
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            4.445015466814084e-09,
+            3.2463485233336087e-09,
+            1.866321097665491e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            4.8411859410180114e-08,
+            9.470026185454117e-08,
+            6.506590466415219e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.1162073612213135,
+            0.3081681430339813,
+            0.109154112637043
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.4695507884025574,
+            0.32080450654029846,
+            0.1532568782567978
+          ],
+          "feedback_l2_from_initial": [
+            0.16064946353435516,
+            0.16173288226127625
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "train": {
+          "accuracy": 0.143,
+          "correct": 715,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.147,
+          "correct": 147,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.868667095550336e-05,
+            7.547617860836908e-05,
+            0.0010421914048492908
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.868655817816034e-05,
+            7.547612767666578e-05,
+            0.0010421917540952563
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            2.9430699214572087e-05,
+            0.00011856370110763237,
+            0.0016447940142825246
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            4.920897911375732e-09,
+            3.422040650846725e-09,
+            2.9760256481381475e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            5.576796979767096e-08,
+            1.142956946864615e-07,
+            7.934870609460631e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.358770728111267,
+            0.4021015167236328,
+            0.16082176566123962
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.6258772015571594,
+            0.45387864112854004,
+            0.21645015478134155
+          ],
+          "feedback_l2_from_initial": [
+            0.22774942219257355,
+            0.22988831996917725
+          ]
+        }
+      },
+      {
+        "epoch": 5,
+        "train": {
+          "accuracy": 0.1496,
+          "correct": 748,
+          "n": 5000
+        },
+        "validation": {
+          "accuracy": 0.145,
+          "correct": 145,
+          "n": 1000
+        },
+        "diagnostics": {
+          "phase_change_rms_by_layer": [
+            1.9799472283921205e-05,
+            7.956568151712418e-05,
+            0.0010963676031678915
+          ],
+          "nudge_minus_equal_length_free_continuation_rms_by_layer": [
+            1.9799625079031102e-05,
+            7.956560148159042e-05,
+            0.001096367253921926
+          ],
+          "alternative_target_sensitivity_rms_by_layer": [
+            3.0328919820021838e-05,
+            0.00012221855286043137,
+            0.001682721427641809
+          ],
+          "target_sensitivity_note": "Target changed to (label+1) mod n_classes; both trajectories start from the identical free state. Raw phase change alone also includes continuing relaxation.",
+          "free_extra_sweep_rms_by_layer": [
+            6.099424076921878e-09,
+            4.360980465634157e-09,
+            3.3621676553963198e-09
+          ],
+          "nudged_extra_sweep_rms_by_layer": [
+            6.202173352676255e-08,
+            1.2487603839872463e-07,
+            8.512712383890175e-07
+          ],
+          "activity_max_abs_by_layer": [
+            1.6153638362884521,
+            0.5349756479263306,
+            0.23089571297168732
+          ],
+          "extra_sweep_note": "One extra sweep uses the phase initial step size; this is a drift diagnostic, not a convergence proof."
+        },
+        "weight_changes": {
+          "forward_l2_from_initial": [
+            0.7859750986099243,
+            0.6016690135002136,
+            0.2838783264160156
+          ],
+          "feedback_l2_from_initial": [
+            0.30280765891075134,
+            0.30387255549430847
+          ]
+        }
+      }
+    ],
+    "best_validation_accuracy": 0.147,
+    "best_epoch": 4,
+    "exploratory_protocol_id": "drift-check-step1p0",
+    "effective_initial_neural_step": 1.0,
+    "published_baseline_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "upstream_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014",
+  "current_evaluation_code_sha256": {
+    "revision_analysis.py": "df77fc524242d7cb2aae09b30b2b293d53868ef8092249cf97b73cbf70c77a2a",
+    "fit_stdp.py": "bf46c7475cecf698e56e5162e282a74a50b01131c5f4dcd0220621eee7974075",
+    "model.py": "243d2a669ee74caf6a251464c48ac49c5bdc4d87d89cac14a29160d2977e3df7",
+    "analytic.py": "c8a00701f08348fcc68904a949e267ff22a3d5a85cd1c969c52e7145179a92a1"
+  },
+  "historical_report_code_sha256": {
+    "revision_analysis.py": "6f4e083d53c7215763089aa2ff328c3fcfe5579177d20917ffc5a4d70037cc4a",
+    "fit_stdp.py": "bf46c7475cecf698e56e5162e282a74a50b01131c5f4dcd0220621eee7974075",
+    "model.py": "243d2a669ee74caf6a251464c48ac49c5bdc4d87d89cac14a29160d2977e3df7",
+    "analytic.py": "c8a00701f08348fcc68904a949e267ff22a3d5a85cd1c969c52e7145179a92a1"
+  },
+  "comparison": {
+    "numeric_values_compared": 1745,
+    "numeric_key_sets_equal": true,
+    "all_numeric_values_exactly_equal": true,
+    "max_absolute_difference": 0.0,
+    "all_six_csv_cell_tables_exactly_equal": true
+  },
+  "historical_source_limit": "The historical analysis hash is retained. Its exact source snapshot was not recovered; current-source reevaluation independently reproduces the saved numerical report. No full-source identity with that missing snapshot is claimed.",
+  "earliest_preserved_analysis_sha256": "e9b4b4c5a88a97967628aad509a9427e9b0ee4beccaa732d2a3dc6f32745d3dc",
+  "current_vs_earliest_preserved_function_AST_checks": {
+    "error_metrics": true,
+    "evaluate_recorded_fit": true,
+    "evaluate_analytic_approximation": true,
+    "_write_csv": true,
+    "_plots": true
+  },
+  "current_run_software": {
+    "python": "3.11.14",
+    "numpy": "2.3.4",
+    "ray": "3.0.0.dev0",
+    "matplotlib_rendering_requested": "3.10.7"
+  },
+  "analysis_scope": "Recorded parameter evaluation only; no refitting or new hypothesis test.",
+  "public_csv_format": "CRLF converted to LF after generation; cell values unchanged."
+}

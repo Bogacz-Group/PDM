@@ -106,6 +106,8 @@ def simulate_two_dendrites(
     if not 0.0 <= dendritic_mix <= 1.0:
         raise ValueError("dendritic_mix must lie between zero and one")
 
+    # Time is the last axis; the first axis selects one of two dendrites.
+    # The delay is quantized by truncation, retaining the source convention.
     n_steps = input_spikes.shape[1]
     delay_steps = int(transmission_delay_ms / dt_ms)
     if delay_steps >= n_steps - 1:
@@ -136,6 +138,9 @@ def simulate_two_dendrites(
     }
     mix = np.array([1.0 - dendritic_mix, dendritic_mix])
 
+    # Samples before delay_steps retain their initialized values. All Euler
+    # right-hand sides below read time step; newly written step+1 values do
+    # not feed the plasticity calculation at this same iteration.
     for step in range(delay_steps, n_steps - 1):
         delayed_step = step - delay_steps
 
@@ -156,6 +161,8 @@ def simulate_two_dendrites(
         )
         somatic_potential[step + 1] += np.dot(mix, instantaneous_input)
 
+        # Local rule: alpha * dt * (x_out - v_d) * x_pre(t-tau) * g(x_out).
+        # Thus a visible current-time spike need not cause a same-time update.
         error = output_signal[step] - dendritic_potential[:, step]
         weights[:, step + 1] = weights[
             :, step
@@ -167,6 +174,8 @@ def simulate_two_dendrites(
             gain=gate_gain,
         )
 
+        # A detected/forced spike at step+1 affects the filtered output trace
+        # on the following iteration, matching the historical discretisation.
         output_signal[step + 1] = (
             output_signal[step]
             + output_spikes[step]

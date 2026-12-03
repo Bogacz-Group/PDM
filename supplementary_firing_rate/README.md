@@ -13,10 +13,19 @@ toy tasks), and 5 (Iris classification). The training code is JAX-based.
 
 ```bash
 cd supplementary_firing_rate
+python --version
 python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+source .venv/bin/activate
+python --version
+python -m pip install -r requirements.txt
 ```
+
+Check the displayed version against the requirements above before creating the
+environment. If your suitable interpreter is named `python3` or `python3.11`,
+use that name in the `-m venv` command instead. After activation, `python -m pip`
+installs into the selected environment. See the repository
+[installation guide](../INSTALLATION.md) for Windows and activation-free commands.
+
 This should take 3–5 minutes on a standard laptop.
 
 ## 3. Reproduction

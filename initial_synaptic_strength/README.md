@@ -16,10 +16,19 @@ dependencies are pinned in [`requirements.txt`](requirements.txt).
 From this directory:
 
 ```bash
+python3.11 --version
 python3.11 -m venv .venv
 source .venv/bin/activate
+python --version
 python -m pip install -r requirements.txt
 ```
+
+The command name depends on the Python installation. If `python3.11` is not
+available, run `python --version` (or `python3 --version`) first. When that
+command selects Python 3.11, use `python -m venv .venv` (or
+`python3 -m venv .venv`) instead. An executable named `python` does not by itself
+guarantee the correct version. Windows commands and activation-free examples
+are given in the repository [installation guide](../INSTALLATION.md).
 
 Installation typically takes 5–10 minutes.
 
