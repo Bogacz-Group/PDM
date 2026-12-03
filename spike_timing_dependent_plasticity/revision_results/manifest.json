@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "analysis": "Figure 6 recorded-fit descriptive analysis and deterministic approximation comparison",
+  "files": {
+    "README.md": {
+      "sha256": "916e67d2e4c374620a93babc4ba555c30010cfd0a169f84357044ecb7e12b8be",
+      "size_bytes": 3928
+    },
+    "fig6i_bi2002_curve.csv": {
+      "sha256": "86d0b58061ee5dfbe8951462bf06bea915bd2454c2e0bff27cd56d03382f954c",
+      "size_bytes": 6447,
+      "data_rows": 199,
+      "generated_sha256": "a57a0b50b7468dd3f922ce4e166d3bd863dd04ad72b7580fd823ebc4f18839d7"
+    },
+    "fig6i_bi2002_observations.csv": {
+      "sha256": "89baf4444ff69c7e5de74098abb5536bc780af2614a725e62b274d13f8430612",
+      "size_bytes": 4167,
+      "data_rows": 45,
+      "generated_sha256": "2cc1ad913a2484ddf8bd5693a06e6c192b13bdc248331d47ee38b40a66d358ad"
+    },
+    "fig6j_woodin2003_curve.csv": {
+      "sha256": "8393b17e6c87168d2684a2a4e22b97213ea52c5ff5e616372b1855b435f625eb",
+      "size_bytes": 6858,
+      "data_rows": 181,
+      "generated_sha256": "f9a3604117b4128b49483e523c09997d6464fcd1befddeddf48007b9fefe135f"
+    },
+    "fig6j_woodin2003_observations.csv": {
+      "sha256": "1ab12f18d28e299d9105079ac662381ef1c69ee419e46b92f383b787b259af33",
+      "size_bytes": 6976,
+      "data_rows": 73,
+      "generated_sha256": "bce3713751b71e3047ebe20bf5740a1665d31e2d35a9b242557c5de78866367c"
+    },
+    "figure6_analysis.json": {
+      "sha256": "ccd83f79f3cacb3fa97c3801c0657c86d25978456f560d4eb6da986afdd7f175",
+      "size_bytes": 56023,
+      "generated_sha256": "ccd83f79f3cacb3fa97c3801c0657c86d25978456f560d4eb6da986afdd7f175"
+    },
+    "figure6_fit_audit.pdf": {
+      "sha256": "36335a2780d436588a1c21dd230ed84a77f25670ad93bc27f372959daaee7151",
+      "size_bytes": 21791,
+      "generated_sha256": "36335a2780d436588a1c21dd230ed84a77f25670ad93bc27f372959daaee7151"
+    },
+    "figure6_fit_audit.png": {
+      "sha256": "01e6bb414b3156b9c6161bfc44c9f9ac178121e308f3ded5972676c03524fe4d",
+      "size_bytes": 152418,
+      "generated_sha256": "01e6bb414b3156b9c6161bfc44c9f9ac178121e308f3ded5972676c03524fe4d"
+    },
+    "figure6_fit_summary.csv": {
+      "sha256": "8c12d63f70375c8f2f7701ded787acdf0c6d3ae4427f1ffeed01094ce7dd0d65",
+      "size_bytes": 376,
+      "data_rows": 2,
+      "generated_sha256": "93f31097e1bba5a08d6513a54960df23676686699fa14f9f107b99bb4d53387f"
+    },
+    "figure6h_approximation.csv": {
+      "sha256": "6a6db37b970c87add8f7bec7b35a55313d2c20880e18068cb8430fe554669666",
+      "size_bytes": 4197,
+      "data_rows": 100,
+      "generated_sha256": "5d99458295cd3ad51796a8759952d0236de5b5f8ee84ddfd2dd24afb447d5cb7"
+    },
+    "figure6h_approximation_audit.pdf": {
+      "sha256": "05e0975b730ec43ebb74383b902d4a07f059349ed196d92ff9b1fe32d416008c",
+      "size_bytes": 14696,
+      "generated_sha256": "05e0975b730ec43ebb74383b902d4a07f059349ed196d92ff9b1fe32d416008c"
+    },
+    "figure6h_approximation_audit.png": {
+      "sha256": "6df401726ffd0ecb7d9c0a2b43c22b010d2f545dd06fff6d0ad42396a4c09592",
+      "size_bytes": 62155,
+      "generated_sha256": "6df401726ffd0ecb7d9c0a2b43c22b010d2f545dd06fff6d0ad42396a4c09592"
+    },
+    "historical_figure6_analysis.json": {
+      "sha256": "4c7e3c5fc672893721abc3c80bfbb849c1508553adf80e01b6f50c1443dd53bf",
+      "size_bytes": 56011
+    },
+    "source_provenance.json": {
+      "sha256": "feaae012b3913dfc8f74be7d58705a744c0c12f81f41a2c9284aac30a2dad83c",
+      "size_bytes": 2006
+    }
+  },
+  "manifest_self_hash_omitted": true,
+  "csv_normalization": "Public CSV files use LF; generated-file hashes are retained where newline normalization changes bytes."
+}

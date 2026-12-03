@@ -1,0 +1,71 @@
+{
+  "input_hashes": {
+    "submitted_image_sha256": "ede8a6d09c557d2baf9029878e9a840291e64dd1921dacbeeb9e8a721ecf9c84",
+    "public_pdf_sha256": "ab0aa9cddf2c38a1d1509776d51b18fc95cfa47b9826c4e0a8e645249352b972",
+    "controlled_csv_sha256": "87cd9e77fb62796b5ba9b61bf41be08f35554e02686a9057ffc6de6ca7873127"
+  },
+  "method": "Calibrate from printed axis ticks and gridlines; extract saturated blue centreline pixels independently of either rate candidate.",
+  "raster_axis_calibration": {
+    "x_grid_centres_px": [
+      1854.0,
+      2004.0,
+      2154.0
+    ],
+    "x_tick_values": [
+      0.0,
+      200.0,
+      400.0
+    ],
+    "y_grid_centres_px": [
+      67.0,
+      124.0,
+      181.5,
+      239.0,
+      296.0
+    ],
+    "y_tick_log10_values": [
+      11.0,
+      6.0,
+      1.0,
+      -4.0,
+      -9.0
+    ],
+    "x_pixels_per_iteration": 0.750000000000001,
+    "y_pixels_per_log10_unit": -11.459999999999997
+  },
+  "raster_points": 364,
+  "step_range": [
+    14.66666666666695,
+    498.6666666666663
+  ],
+  "raster_vs_data": {
+    "public_recorded_lr0.1": {
+      "rmse_log10_mse": 0.01935242930525677,
+      "median_absolute_log10_mse_error": 0.013257798699544077,
+      "max_absolute_log10_mse_error": 0.0475144240575216,
+      "rmse_pixels": 0.2217788398382425
+    },
+    "controlled_lr0.1": {
+      "rmse_log10_mse": 0.019352533549132984,
+      "median_absolute_log10_mse_error": 0.013257968483500249,
+      "max_absolute_log10_mse_error": 0.04751424943718252,
+      "rmse_pixels": 0.22178003447306394
+    },
+    "controlled_lr0.05": {
+      "rmse_log10_mse": 2.366758877109616,
+      "median_absolute_log10_mse_error": 2.149434381680895,
+      "max_absolute_log10_mse_error": 3.994482449670775,
+      "rmse_pixels": 27.123056731676193
+    }
+  },
+  "public_pdf_vs_recorded_csv": {
+    "n_vector_vertices": 18,
+    "rmse_log10_mse": 7.178796190371957e-07,
+    "max_absolute_log10_mse_error": 2.4517449821459536e-06
+  },
+  "limitations": [
+    "Rasterization, colour thresholds and plot-line simplification limit numerical precision.",
+    "Agreement establishes which tested curve is depicted; it is not a recovered historical run log or cryptographic generating-data link.",
+    "Only the predictive-dendrite mean curve is used for this rate discrimination; uncertainty-band bootstrap draws are not expected to be identical."
+  ]
+}

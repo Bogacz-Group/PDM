@@ -29,7 +29,7 @@ git clone https://github.com/Bogacz-Group/PDM.git
 cd PDM
 ```
 
-Then enter the subdirectory for the figures you want to reproduce and follow its README.
+Then enter the subdirectory for the figures you want to reproduce and follow its README. Check the interpreter version as described in the [installation guide](INSTALLATION.md); the command may be named `python`, `python3`, or a version-specific name depending on your installation. See [CODE_GUIDE.md](CODE_GUIDE.md) for variable conventions and the mapping between implementation and manuscript.
 
 ## Citation
 

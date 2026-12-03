@@ -20,10 +20,19 @@ reproduction scripts run on CPU; their minimal package versions are pinned in
 From this directory:
 
 ```bash
+python3.11 --version
 python3.11 -m venv .venv
 source .venv/bin/activate
+python --version
 python -m pip install -r requirements.txt
 ```
+
+The command name depends on the Python installation. If `python3.11` is not
+available, run `python --version` (or `python3 --version`) first. When that
+command selects Python 3.11, use `python -m venv .venv` (or
+`python3 -m venv .venv`) instead. An executable named `python` does not by itself
+guarantee the correct version. Windows commands and activation-free examples
+are given in the repository [installation guide](../INSTALLATION.md).
 
 Installation typically takes 5–10 minutes.
 
@@ -90,3 +99,56 @@ not the literal ±5 ms window described in Methods. Therefore `legacy` is the
 default weighting for compatibility; `manuscript` implements the stated time
 window and records its variance floor. Both modes normalize model predictions
 to the sum of the observations, matching the source notebooks.
+
+## 5. Descriptive revision audit
+
+The completed audit data, residual plots and provenance are available in
+[`revision_results/`](revision_results/README.md). All recorded numerical values
+were reproduced by the current analysis source without refitting.
+
+`revision_analysis.py` evaluates the recorded parameter vectors and the Figure 6h
+analytic approximation, without refitting. It exports JSON provenance, CSV
+observations/predictions and residual plots. Both weighted and unweighted fit
+metrics are descriptive assessments of the data used for fitting. Digitized
+points are not independent biological replicates; this audit supplies no
+biological confidence intervals, significance tests or held-out validation.
+
+Install the minimal plotting requirements above and Ray in the same environment:
+
+```bash
+python -m pip install ray
+```
+
+From the repository root, run on your own machine with standard Ray CPU tasks:
+
+```bash
+python -m spike_timing_dependent_plasticity.revision_analysis \
+  --address local --output generated/figure6_audit
+```
+
+`--address auto` (the default) connects to an already running Ray cluster;
+`--address` also accepts a cluster address. All workers must have this repository
+and its dependencies available, for example through the working directory of a
+Ray Job. The output directory is written by the driver. Select a Ray version
+matching the cluster when connecting to one. No project-specific submission
+service is required. See the official
+[`ray.init` address documentation](https://docs.ray.io/en/latest/ray-core/api/doc/ray.init.html).
+
+The recorded numerical audit used NumPy 2.3.4 and Ray 3.0.0.dev0; this is provenance,
+not a claim that a development build is required or that other versions have
+been tested. The generated JSON records the versions used for each evaluation.
+The original figure reproduction requirements remain unchanged.
+
+Saved audit data can be replotted without Ray or numerical reevaluation:
+
+```bash
+python -m spike_timing_dependent_plasticity.revision_analysis \
+  --plot-from-results generated/figure6_audit/figure6_analysis.json
+```
+
+Fast metric and command-routing checks (no simulations or running Ray required):
+
+```bash
+python -m unittest spike_timing_dependent_plasticity.revision_analysis_test
+python -m spike_timing_dependent_plasticity.revision_analysis --help
+```

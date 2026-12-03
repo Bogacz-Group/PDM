@@ -1,0 +1,25 @@
+{
+  "local_development_snapshot": "3faa7e0",
+  "public_upstream": "https://github.com/Bogacz-Group/PDM",
+  "public_upstream_commit": "ccba6d82683220ce580ab37b93c18eb63d3a5014",
+  "training_source_snapshot_sha256": "167bc7cdd8fde64e48b285164ed9ae5ad8290d293ca710dbd8a6935d7eb2c9c7",
+  "frozen_protocol_sha256": "de6344c56040b919e22a18559feadce18228ee241e67d011b46df4bbc783b6fb",
+  "scientific_source_files": {
+    "contrastive_pdm/revision/model.py": {
+      "executed_source_sha256": "52fec4bef1410c590136bbf0854ba65e19bab46f612d9bd4b93853dc2673b8a8",
+      "current_source_sha256_at_recording": "52fec4bef1410c590136bbf0854ba65e19bab46f612d9bd4b93853dc2673b8a8",
+      "non_docstring_ast_unchanged": true
+    },
+    "contrastive_pdm/revision/train.py": {
+      "executed_source_sha256": "8999c5ccf930bf4ab1b85c4bde6bacae2dd9eaacdf171fbbdbc0541b0bfb1db4",
+      "current_source_sha256_at_recording": "bebd8c4849281c26c11fdc051b6cf7d10972628a7f5f727c2a7480241d072365",
+      "non_docstring_ast_unchanged": true
+    },
+    "contrastive_pdm/revision/ray_experiments.py": {
+      "executed_source_sha256": "cf363ebb98856368e800709e50be2cf678d154f80e773f77d0fc5ad79a35daec",
+      "current_source_sha256_at_recording": "6bf4a8ab5f7522058f01484c19567ae97577e47d4a04fe291d15e12b0b84d889",
+      "non_docstring_ast_unchanged": false
+    }
+  },
+  "note": "model.py and train.py scientific AST is unchanged from the executed snapshot; driver portability/documentation edits do not change the frozen training configuration. The local development identifier need not be publicly reachable."
+}

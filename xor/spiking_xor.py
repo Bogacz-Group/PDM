@@ -54,6 +54,10 @@ def simulate_local(
     lr_w2b=0.005,
     spikes_output_delay_std=0.0,
 ):
+    # Time constants are in ms (decay in ms^-1); spikes are unit impulses.
+    # wf1: (hidden, input=2), wf2: (output=1, hidden), wb: (hidden, output=1).
+    # State arrays end in time; vi_hidden axis 1 indexes forward/backward
+    # dendrites. theta is the backward contribution to the somatic drive.
     epsilon = 0.05
     tmax = 50
     nstep = int(tmax / dt)
@@ -93,6 +97,9 @@ def simulate_local(
     feedback_lr = lr_w2b * train
     output_lr = lr * train
 
+    # Euler step: read the old state at t, use presynaptic arrivals at t-tau,
+    # and write t+1. Plasticity uses the old postsynaptic error and delayed
+    # presynaptic trace; a spike at t+1 enters the output trace next step.
     for t in range(tau, nstep - 1):
         delayed_input_spikes = spikes_input[:, t - tau]
         delayed_output_spike = spikes_output[t - tau]
@@ -171,8 +178,13 @@ def simulate_local(
             spikes_output[t + 1] = 1
             v_output[t + 1] = vreset
         if train:
+            # Teacher forcing replaces generated output spikes during learning.
+            # During prediction the learned dynamics determine output spikes.
             spikes_output[t + 1] = spikes_target[t + 1]
 
+    # Convert the counted output spikes to the historical XOR output scale.
+    # The returned error is a trace mismatch; it is distinct from the XOR
+    # target error computed by the outer training/plotting routine.
     output = np.sum(spikes_output[1:-1]) / (tmax / (delay * 2) - 1)
     error = np.mean((x_output - vi_output) ** 2)
     return wf1, wf2, wb[:, None], output, error

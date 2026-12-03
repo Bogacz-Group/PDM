@@ -1,0 +1,123 @@
+{
+  "causal_probe": {
+    "data": "first20trainingexamples from fixedsplit; no officialtest labels",
+    "endpoint": "perhiddenlayer RMS difference between correct target and cyclicallyshifted target fromidenticalfreestate",
+    "interpretation": "Pathway-specific influence on activity, not proof of exact supervisedgradient or ofdepthaccuracyadvantage",
+    "intervention": "zero feedback projection hidden2->hidden1 only during nudgedphase of twohiddennetwork, forbothlabeltrajectories; comparewithintactfeedback"
+  },
+  "concurrency": {
+    "cpus_per_task": 4,
+    "gpus_per_task": 1,
+    "max_gpus": 4,
+    "scheduler": "native Ray placement groups"
+  },
+  "conditions": [
+    {
+      "density": 1.0,
+      "hidden_sizes": [
+        1000
+      ],
+      "learning": "all",
+      "name": "shallow_all"
+    },
+    {
+      "density": 1.0,
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "learning": "all",
+      "name": "deep_all"
+    },
+    {
+      "density": 1.0,
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "learning": "output_only",
+      "name": "deep_output_only"
+    },
+    {
+      "density": 0.5,
+      "hidden_sizes": [
+        1612,
+        1612
+      ],
+      "learning": "all",
+      "name": "deep_sparse_matched_parameters"
+    },
+    {
+      "density": 0.5,
+      "hidden_sizes": [
+        1000,
+        1000
+      ],
+      "learning": "all",
+      "name": "deep_sparse_fixed_width"
+    }
+  ],
+  "created_utc": "2026-12-03T01:56:06.544983+00:00",
+  "dataset": "CIFAR-10",
+  "fixed_hyperparameters": {
+    "batch_size": 20,
+    "beta": 0.0025,
+    "clamp": "weak",
+    "epoch_decay": ".95**epoch for these15epochs",
+    "epochs": 15,
+    "feedback_lr": 0.003,
+    "forward_hidden_lr": 0.006,
+    "forward_output_lr": 0.003,
+    "free_steps": 30,
+    "neural_lr": 1.0,
+    "neural_lr_schedule": "max(start/(1+0.01*t),0.02)",
+    "nudged_steps": 10,
+    "sparse_rescale": false,
+    "weight_lr_scale": 1.0
+  },
+  "inference_sensitivity": {
+    "data": "fixed1000validationexamples",
+    "free_iterations": [
+      30,
+      60,
+      120
+    ],
+    "report": "predictiondisagreementvs30 andactivitydrift; no reselectcheckpoint or primarytestinferencebudget",
+    "weights": "samevalidationselectedcheckpoint"
+  },
+  "mask_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "official_test_n": 10000,
+  "protocol_version": 1,
+  "purpose": [
+    "R1.4 sparse random connectivity",
+    "R3.3 hidden-weight learning and depth evidence"
+  ],
+  "replication_summary": "Retain each rawseed; mean and sampleSD acrossseeds; paired differences shareseed/mask. Distinguish5seeddescriptive summary from4newseeds. No pvalues bydefault.",
+  "seed0_role": "Exploratory prior run reused; seeds1-4 are new frozen-protocol replications",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "selection": "For each run select the earliest epoch attaining its highest validation accuracy among trainedepochs1-15; do not choose configurations or seeds by test performance",
+  "source_base_commit": "3faa7e0",
+  "split_seed": 0,
+  "test_gate": "Official test is not loaded until all20newvalidationruns and checkpointconsistency verification complete. One selected-checkpoint evaluation per run; no test-informed adaptation.",
+  "train_n": 45000,
+  "uncertainty_limitations": [
+    "OnlyoneCIFARdata split",
+    "Randomseeds quantify trainingvariation, not biologicalreplicates",
+    "Depthvswidth1000shallow changesparametercount",
+    "Priorseed0observed duringexploratoryvalidation",
+    "No promiseofdepthaccuracyadvantage or losslesssparsity"
+  ],
+  "validation_n": 5000
+}

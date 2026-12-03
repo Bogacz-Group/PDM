@@ -43,6 +43,8 @@ COLORS = {
     "backward": "#dd8452",
     "soma": "#55a868",
 }
+# CSV records identify the manuscript panel, trace/parameter sweep, variable,
+# physical time and parameters; plots can be regenerated from these records.
 CSV_FIELDS = [
     "panel",
     "section",
@@ -110,6 +112,8 @@ def _trace_rows(
     stop_ms: float,
     parameters: dict[str, float],
 ) -> list[dict[str, object]]:
+    # Select the display window without changing the underlying simulation.
+    # Each variable becomes its own long-form series in the output CSV.
     mask = (simulation.time_ms >= start_ms) & (simulation.time_ms < stop_ms)
     times = simulation.time_ms[mask]
     rows: list[dict[str, object]] = []

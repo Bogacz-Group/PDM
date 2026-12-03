@@ -84,6 +84,8 @@ class SimpleHebbianModel:
             self._clamp_weights()
 
 
+# Arrays use (batch, neurons); torch Linear weights use (post, pre).
+# Code layers x0/x1/x2 correspond to manuscript layers 1/2/3.
 class ThreeQXORModel:
     def __init__(self, hidden_size: int, ws_lr: float, device: torch.device):
         self.device = device
@@ -117,6 +119,9 @@ class ThreeQXORModel:
         self.vb1 = torch.zeros_like(self.x1)
 
     def update_vs(self) -> None:
+        # Snapshot every dendritic prediction before any activity is changed.
+        # In free prediction this gives a simultaneous hidden/output schedule;
+        # in clamped training only x1 is dynamic (one hidden layer).
         with torch.no_grad():
             self.vf1 = self.wf0(self.x0)
             self.vf2 = self.wf1(self.x1)
@@ -136,10 +141,15 @@ class ThreeQXORModel:
     def _update_w(
         self, layer: torch.nn.Linear, pre: torch.Tensor, post: torch.Tensor
     ) -> None:
+        # Batch-summed local outer products, not an autograd loss gradient.
+        # post is the gated dendritic error supplied by update_ws().
         dw = torch.bmm(pre.unsqueeze(2), post.unsqueeze(1)).sum(dim=0).t()
         layer.weight.data.add_(dw * self.ws_lr)
 
     def update_ws(self) -> None:
+        # Dendritic error is somatic activity minus dendritic prediction.
+        # The factor 2*theta reflects the energy/rate convention used here;
+        # each _update_w sums over the four XOR patterns in this batch.
         ef1 = (self.x1 - self.vf1) * (2.0 * self.vf_coeff)
         ef2 = (self.x2 - self.vf2) * (2.0 * self.vf_coeff)
         eb0 = (self.x0 - self.vb0) * (2.0 * self.vb_coeff)
@@ -162,6 +172,9 @@ class ThreeQXORModel:
     def learn(self, inputs: torch.Tensor, targets: torch.Tensor) -> None:
         self.x0.copy_(inputs)
         self.x2.copy_(targets)
+        # Input and target stay clamped. With one hidden layer and no lateral
+        # recurrence, its activity is already fixed after the first update;
+        # the remaining passes refresh cached dendritic predictions.
         for _ in range(self.num_inference_iterations):
             self.update_vs()
             self.update_hidden()
@@ -199,6 +212,8 @@ def train_one_seed(
     for step in range(1, n_epochs + 1):
         for name, model in models.items():
             prediction = model.predict(inputs)
+            # Record the pre-training prediction loss; plot_firing_rate_xor.py
+            # aggregates these rows over seeds to produce Figure 3c.
             rows.append(
                 {
                     "seed": seed,

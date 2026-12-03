@@ -20,10 +20,19 @@ torch 2.10.0+cu126. See below for more details.
 
 ```bash
 cd contrastive_pdm/
+python --version
 python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+source .venv/bin/activate
+python --version
+python -m pip install -r requirements.txt
 ```
+
+Check the displayed version against the requirements above before creating the
+environment. If your suitable interpreter is named `python3` or `python3.11`,
+use that name in the `-m venv` command instead. After activation, `python -m pip`
+installs into the selected environment. See the repository
+[installation guide](../INSTALLATION.md) for Windows and activation-free commands.
+
 
 Installation should take a few minutes on a standard laptop.
 
