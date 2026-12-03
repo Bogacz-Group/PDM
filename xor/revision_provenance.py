@@ -1,4 +1,4 @@
-"""Controlled 0.05/0.1 XOR reproduction; submit this driver via managed Ray.
+"""Controlled 0.05/0.1 XOR reproduction on a local or existing Ray runtime.
 
 The existing source, CSV, and figures are preserved. Each task calls the
 unmodified public train_one_seed, with its eight recorded seeds and CPU float32.

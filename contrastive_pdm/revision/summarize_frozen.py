@@ -128,12 +128,17 @@ def plot(summary,out):
         rows=[r for r in deep if r['layer']==layer]
         c.scatter([r['seed'] for r in rows],[r['target_sensitivity_to_floor_ratio'] for r in rows],color=color,label=f'Hidden layer {layer}',s=40)
     c.axhline(10,color='grey',linestyle='--',label='Prespecified descriptive threshold')
-    c.set_yscale('log');c.set(title='C  Target sensitivity relative to numerical floor',xlabel='Seed',ylabel='Signal / max(drift, roundoff floor)');c.legend(fontsize=8)
+    c.set_yscale('log');c.set(title='C  Target sensitivity relative to numerical floor',xlabel='Seed',ylabel='Signal / max(drift, roundoff floor)');c.set_xticks(sorted({r['seed'] for r in deep}));c.legend(fontsize=8)
     inf=[r for r in summary['inference_diagnostics'] if r['condition']=='deep_all' and r['status']=='completed' and r['prediction_disagreement_vs_primary'] is not None]
     for seed in sorted({r['seed'] for r in inf}):
         rows=sorted([r for r in inf if r['seed']==seed],key=lambda r:r['free_iterations'])
         d.plot([r['free_iterations'] for r in rows],[100*r['prediction_disagreement_vs_primary'] for r in rows],marker='o',label=f'Seed {seed}',lw=1)
-    d.set(title='D  Deep model: inference-budget sensitivity',xlabel='Free inference iterations',ylabel='Validation predictions changed from 30 steps (%)');d.legend(fontsize=8)
+    d.set(title='D  Deep model: inference-budget sensitivity',xlabel='Free inference iterations',ylabel='Validation predictions changed from 30 steps (%)')
+    complete_longer=[r for r in inf if r['free_iterations']>summary['primary_test_inference_iterations'] and r.get('status','completed')=='completed']
+    if complete_longer and len(complete_longer)==2*len({r['seed'] for r in inf}) and all(r['prediction_disagreement_vs_primary']==0 for r in complete_longer):
+        d.set_ylim(-.05,1.05);d.set_yticks([0,.5,1.]);d.set_xticks([30,60,120])
+        d.text(.04,.55,'All five seeds: 0 of 1,000 validation predictions\nchanged at 60 or 120 iterations.',transform=d.transAxes,fontsize=9)
+    d.legend(fontsize=8)
     for ax in axes.flat:ax.grid(axis='y',alpha=.2)
     fig.suptitle('Frozen-protocol CIFAR-10 evaluation: five computational seeds',fontsize=15)
     failure_note=f' Diagnostic failures: {len(summary["diagnostic_failures"])} (retained in summary JSON).'
