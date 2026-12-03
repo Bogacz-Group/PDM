@@ -3,6 +3,37 @@
 This repository contains code to reproduce all simulation plots from the paper 
 *Predictive Dendrites as a Foundation for Biological Learning*.
 
+## Revision experiments and results
+
+The revision additions are available in
+[`YuhangSong/PDM-Public`, branch `revision/reviewer-reproducibility`](https://github.com/YuhangSong/PDM-Public/tree/revision/reviewer-reproducibility).
+The upstream pull request is still pending creation; these additions have not
+been merged into `Bogacz-Group/PDM`. To obtain the revision code and results:
+
+```bash
+git clone --branch revision/reviewer-reproducibility --single-branch https://github.com/YuhangSong/PDM-Public.git PDM-revision
+cd PDM-revision
+```
+
+The completed result release is commit
+[`ff77408`](https://github.com/YuhangSong/PDM-Public/commit/ff77408e0b6368977e235eb3ad875ad19b22a9b5).
+To check out that exact release after cloning:
+
+```bash
+git checkout ff77408e0b6368977e235eb3ad875ad19b22a9b5
+```
+
+| Revision task | Reproduction instructions | Recorded results |
+|---|---|---|
+| CIFAR-10 depth, output-only learning and sparsity controls | [Revision runbook](contrastive_pdm/revision/README.md) | [25-run frozen-protocol bundle](contrastive_pdm/revision/results/frozen_20261203/README.md); [14 exploratory pilots](contrastive_pdm/revision/results/exploratory-pilots/README.md) |
+| Figure 6 recorded-fit and analytic-approximation checks | [Figure 6 instructions](spike_timing_dependent_plasticity/README.md) | [Descriptive fit audit](spike_timing_dependent_plasticity/revision_results/README.md) |
+| Figure 3c XOR learning-rate provenance | [Provenance and controlled reproduction](xor/PROVENANCE.md) | [Comparison data and plots](xor/revision_results/); [manifest](xor/revision_results/xor_reproduction_manifest.json) |
+
+Each runbook specifies its dependencies, execution commands and interpretation
+limits. The result bundles include data and provenance for inspection without
+rerunning the experiments. The original figure reproduction instructions below
+remain applicable to the original study.
+
 ## Repository structure
 
 Each subdirectory covers a specific figure or set of figures and has its own 
